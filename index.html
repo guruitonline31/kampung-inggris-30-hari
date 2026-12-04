@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kampung Inggris Pare - 30 Hari dari Nol Sampai Lancar Ngomong</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F9F4EA',
+                            200: '#F1E6D2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1F2937;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F9F4EA; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .tab-content { animation: fadeIn 0.25s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animasi Gelombang Suara Mic */
+        .pulse-mic { animation: pulseRing 1.4s infinite; }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+            70% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+        .wave-bar {
+            display: inline-block;
+            width: 3px;
+            height: 12px;
+            background-color: #ef4444;
+            border-radius: 9999px;
+            animation: soundWave 0.7s ease-in-out infinite alternate;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; height: 18px; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; height: 10px; }
+        .wave-bar:nth-child(4) { animation-delay: 0.45s; height: 16px; }
+        @keyframes soundWave {
+            from { transform: scaleY(0.4); }
+            to { transform: scaleY(1.2); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Toast Container (Pengganti alert()) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Header Utama Kampung Inggris Pare -->
+    <header class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo & Identitas Camp -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-amber-400 text-emerald-950 rounded-2xl flex items-center justify-center shadow-md transform -rotate-3 shrink-0">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="5.5" cy="17.5" r="3.5"/>
+                        <circle cx="18.5" cy="17.5" r="3.5"/>
+                        <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-display font-extrabold text-base sm:text-xl tracking-tight">Kampung Inggris Pare</h1>
+                        <span class="hidden md:inline-flex items-center gap-1 bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                            30 HARI DARI NOL
+                        </span>
+                    </div>
+                    <p class="text-emerald-100 text-xs">Program Intensif Camp Tulungrejo • Kediri, Jawa Timur</p>
+                </div>
+            </div>
+
+            <!-- Statistik Member Camp -->
+            <div class="flex items-center gap-2 sm:gap-2.5 ml-auto sm:ml-0">
+                <div class="bg-emerald-950/60 border border-emerald-700/60 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5" title="Hari Lulus Kurikulum">
+                    <i class="fa-solid fa-calendar-check text-emerald-300 text-xs sm:text-sm"></i>
+                    <span id="stat-days" class="font-bold text-xs sm:text-sm">0/30</span>
+                    <span class="text-[11px] text-emerald-200 hidden lg:inline">Hari</span>
+                </div>
+                <div class="bg-emerald-950/60 border border-emerald-700/60 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5" title="Streak Belajar">
+                    <i class="fa-solid fa-fire text-orange-400 text-xs sm:text-sm"></i>
+                    <span id="stat-streak" class="font-bold text-xs sm:text-sm">1</span>
+                </div>
+                <div class="bg-emerald-950/60 border border-emerald-700/60 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5" title="Total XP">
+                    <i class="fa-solid fa-star text-amber-400 text-xs sm:text-sm"></i>
+                    <span id="stat-xp" class="font-bold text-xs sm:text-sm">100</span>
+                    <span class="text-[11px] text-emerald-200 hidden sm:inline">XP</span>
+                </div>
+                <div class="bg-red-950/80 border border-red-500/40 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5" title="Kas Denda Bahasa Indonesia">
+                    <i class="fa-solid fa-coins text-amber-300 text-xs sm:text-sm"></i>
+                    <span id="stat-fine" class="font-bold text-xs sm:text-sm text-amber-300">Rp 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigasi 5 Tab Utama -->
+        <nav class="bg-emerald-950/50 border-t border-emerald-700/50">
+            <div class="max-w-7xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('curriculum')" id="tab-btn-curriculum" class="nav-btn active flex items-center gap-2 px-3.5 sm:px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-amber-400 text-amber-300 whitespace-nowrap transition">
+                    <i class="fa-solid fa-route"></i> Kurikulum 30 Hari
+                </button>
+                <button onclick="switchTab('english-area')" id="tab-btn-english-area" class="nav-btn flex items-center gap-2 px-3.5 sm:px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-emerald-100 hover:text-white whitespace-nowrap transition">
+                    <i class="fa-solid fa-microphone-lines"></i> English Area (Live AI)
+                    <span class="bg-amber-400 text-emerald-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">MIC</span>
+                </button>
+                <button onclick="switchTab('phonics')" id="tab-btn-phonics" class="nav-btn flex items-center gap-2 px-3.5 sm:px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-emerald-100 hover:text-white whitespace-nowrap transition">
+                    <i class="fa-solid fa-ear-listen"></i> Pronunciation Lab
+                </button>
+                <button onclick="switchTab('camp')" id="tab-btn-camp" class="nav-btn flex items-center gap-2 px-3.5 sm:px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-emerald-100 hover:text-white whitespace-nowrap transition">
+                    <i class="fa-solid fa-house-chimney"></i> Jadwal & Backup
+                </button>
+                <button onclick="switchTab('dictionary')" id="tab-btn-dictionary" class="nav-btn flex items-center gap-2 px-3.5 sm:px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-emerald-100 hover:text-white whitespace-nowrap transition">
+                    <i class="fa-solid fa-book-bookmark"></i> Kamus & Tenses
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7">
+
+        <!-- ========================================================== -->
+        <!-- TAB 1: KURIKULUM LENGKAP 30 HARI DARI NOL                  -->
+        <!-- ========================================================== -->
+        <section id="tab-curriculum" class="tab-content space-y-6">
+            <!-- Header Kurikulum & Filter Pekan -->
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="inline-flex items-center gap-2 bg-emerald-800 text-amber-300 text-xs font-bold px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-graduation-cap"></i> SILABUS INTENSIF PARE
+                    </div>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-gray-900">Peta Belajar 30 Hari: Dari Nol Sampai Pede Ngomong</h2>
+                    <p class="text-xs sm:text-sm text-gray-600 max-w-2xl">
+                        Pilih hari belajarmu di bawah ini. Setiap modul berisi <strong>Kosakata + Cara Baca</strong>, <strong>Pola Kalimat Praktis</strong>, <strong>Shadowing Dialog (Bisa Tes Mic)</strong>, dan <strong>Mini Quiz Kelulusan</strong>.
+                    </p>
+                </div>
+
+                <!-- Pilihan Pekan (Week 1 - Week 4) -->
+                <div class="flex flex-wrap gap-1.5 shrink-0">
+                    <button onclick="selectWeek(1)" id="week-btn-1" class="week-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white shadow-sm transition">
+                        Pekan 1 (Hari 1–7)
+                    </button>
+                    <button onclick="selectWeek(2)" id="week-btn-2" class="week-btn px-3 py-2 rounded-xl text-xs font-bold bg-white border border-amber-200 text-gray-700 hover:bg-amber-100 transition">
+                        Pekan 2 (Hari 8–14)
+                    </button>
+                    <button onclick="selectWeek(3)" id="week-btn-3" class="week-btn px-3 py-2 rounded-xl text-xs font-bold bg-white border border-amber-200 text-gray-700 hover:bg-amber-100 transition">
+                        Pekan 3 (Hari 15–21)
+                    </button>
+                    <button onclick="selectWeek(4)" id="week-btn-4" class="week-btn px-3 py-2 rounded-xl text-xs font-bold bg-white border border-amber-200 text-gray-700 hover:bg-amber-100 transition">
+                        Pekan 4 (Hari 22–30)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Selector Hari dalam Pekan Aktif -->
+            <div>
+                <div class="flex items-center justify-between mb-2.5">
+                    <h3 id="week-title-label" class="font-display font-bold text-sm sm:text-base text-emerald-900">
+                        Pekan 1: Survival English, Pronunciation & Dasar Perkenalan
+                    </h3>
+                    <span id="week-progress-label" class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">0 / 7 Hari Lulus</span>
+                </div>
+                <div id="days-selector-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+                    <!-- Kartu Hari 1..N dirender via JS -->
+                </div>
+            </div>
+
+            <!-- Workspace Materi Hari Aktif -->
+            <div id="day-module-container" class="bg-white border border-gray-200 rounded-3xl shadow-sm overflow-hidden">
+                <!-- Diisi secara dinamis oleh renderDayModule(dayNumber) -->
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TAB 2: ENGLISH AREA (LIVE AI TUTOR & VOICE INPUT)          -->
+        <!-- ========================================================== -->
+        <section id="tab-english-area" class="tab-content hidden space-y-4">
+            <!-- Banner Status Mic & Pengaturan Suara -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-400 text-emerald-950 flex items-center justify-center shrink-0 font-bold shadow-sm">
+                        <i class="fa-solid fa-headset text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="font-display font-extrabold text-base sm:text-lg text-gray-900">Zona English Area (Live AI Roleplay)</h2>
+                            <span class="bg-red-100 text-red-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full">DENDA Rp 2.000 / KATA INDO</span>
+                        </div>
+                        <p class="text-xs text-gray-600">Tekan tombol <strong>Mikrofon</strong> untuk berbicara langsung, atau gunakan Simulator Suara jika perangkat membatasi mic.</p>
+                    </div>
+                </div>
+
+                <!-- Kontrol Skenario & Kecepatan TTS -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="scenario-select" onchange="changeScenario()" class="bg-cream-100 border border-gray-300 text-gray-800 text-xs sm:text-sm font-bold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <option value="mr_dika">👨‍🏫 Kelas Pagi: Mr. Dika (Tutor Camp)</option>
+                        <option value="mbak_sari">🍛 Warung Nasi Pecel: Mbak Sari</option>
+                        <option value="roommate">🛏️ Kamar Camp: Rio (Teman Sekamar)</option>
+                        <option value="pak_budi">🚲 Rental Sepeda Ontel: Pak Budi</option>
+                        <option value="speech_week4">🎤 Ujian Minggu ke-4: Coach Dimas</option>
+                    </select>
+
+                    <!-- Kecepatan Suara Tutor -->
+                    <button onclick="toggleTTSSpeed()" id="btn-tts-speed" class="text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 px-3 py-2 rounded-xl transition" title="Ubah kecepatan bicara AI">
+                        <i class="fa-solid fa-gauge-high text-emerald-700"></i> Kecepatan: 1.0x
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Peringatan / Status Live Mic (Muncul saat merekam atau jika mic bermasalah) -->
+            <div id="mic-status-banner" class="hidden rounded-2xl p-3.5 border text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+
+            <!-- Kotak Percakapan Utama -->
+            <div class="bg-white border border-gray-200 rounded-3xl shadow-sm flex flex-col h-[540px] sm:h-[580px] overflow-hidden">
+                <!-- Header Karakter AI -->
+                <div class="bg-emerald-800 text-white px-4 py-3 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="relative">
+                            <div class="w-10 h-10 rounded-full bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold text-base shadow">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-400 border-2 border-emerald-800 rounded-full"></span>
+                        </div>
+                        <div>
+                            <h3 id="tutor-name" class="font-display font-bold text-sm sm:text-base">Mr. Dika (Tutor Kelas Pagi)</h3>
+                            <p id="scenario-subtitle" class="text-[11px] text-emerald-200">Latihan Perkenalan & Percakapan Dasar</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleAutoTTS()" id="btn-auto-tts" class="text-xs font-bold bg-emerald-700 hover:bg-emerald-600 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-volume-high text-amber-300"></i>
+                            <span class="hidden sm:inline">Auto-Suara: ON</span>
+                        </button>
+                        <button onclick="resetChat()" class="text-xs bg-emerald-950/60 hover:bg-emerald-950 px-3 py-1.5 rounded-xl transition" title="Reset percakapan">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Area Riwayat Chat -->
+                <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-cream-50">
+                    <!-- Balon chat masuk di sini -->
+                </div>
+
+                <!-- Bantuan Ide Kalimat Pemula & Tombol Simulator Suara -->
+                <div id="starter-prompts" class="px-4 py-2.5 bg-cream-100 border-t border-gray-200 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                    <!-- Diisi via JS -->
+                </div>
+
+                <!-- Bar Input Bawah (Tombol Mic Besar + Input Teks + Kirim) -->
+                <div class="p-3 bg-white border-t border-gray-200 flex items-center gap-2">
+                    <button id="btn-mic" onclick="toggleSpeechRecognition('chat')" type="button" class="px-3.5 h-12 rounded-2xl bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shrink-0 transition shadow-sm" title="Klik untuk berbicara dalam Bahasa Inggris">
+                        <i class="fa-solid fa-microphone text-base"></i>
+                        <span id="btn-mic-label">Bicara</span>
+                    </button>
+
+                    <input id="chat-input" type="text" placeholder="Ketik atau klik 'Bicara' untuk ngomong English..." class="flex-1 bg-gray-100 border border-gray-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-emerald-600" onkeydown="if(event.key === 'Enter') sendChatMessage()">
+
+                    <button id="btn-send" onclick="sendChatMessage()" type="button" class="px-4 h-12 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm flex items-center gap-2 shrink-0 transition shadow-sm">
+                        <span class="hidden sm:inline">Kirim</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TAB 3: PRONUNCIATION & PHONIC LAB                          -->
+        <!-- ========================================================== -->
+        <section id="tab-phonics" class="tab-content hidden space-y-6">
+            <div class="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">RAHASIA LOGAT ANAK PARE</span>
+                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-gray-900 mt-1.5">Pronunciation & Phonic Lab 🎙️</h2>
+                        <p class="text-xs sm:text-sm text-gray-600">Pelajari bunyi huruf bahasa Inggris yang sering bikin lidah orang Indonesia tertukar. Dengarkan contohnya lalu tes pengucapanmu!</p>
+                    </div>
+                </div>
+
+                <div id="phonics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Kartu Phonics dirender via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TAB 4: JADWAL CAMP HARIAN & EXPORT/IMPORT BACKUP           -->
+        <!-- ========================================================== -->
+        <section id="tab-camp" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Kolom Kiri: Jadwal Camp Harian -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h2 class="font-display font-extrabold text-lg sm:text-xl text-gray-900">Rutinitas Wajib Camp Tulungrejo ⏰</h2>
+                                <p class="text-xs text-gray-500">Centang aktivitas harianmu untuk menjaga streak dan menambah XP.</p>
+                            </div>
+                            <button onclick="resetDailyTasks()" class="text-xs font-semibold text-emerald-700 hover:underline">Reset Harian</button>
+                        </div>
+                        <div id="schedule-list" class="space-y-3">
+                            <!-- Diisi via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Backup Progres (Export/Import JSON) & Reset Denda -->
+                <div class="space-y-4">
+                    <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-cloud-arrow-down"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-base text-gray-900">Cadangkan Progres Belajar</h3>
+                                <p class="text-xs text-gray-500">Simpan atau pindahkan progres 30 harimu ke perangkat lain.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="exportProgressJSON()" class="py-2.5 px-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-download"></i> Export JSON
+                            </button>
+                            <label class="py-2.5 px-3 bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                <i class="fa-solid fa-upload"></i> Import JSON
+                                <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importProgressJSON(event)">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Bayar Kas Denda pakai XP -->
+                    <div class="bg-white border border-red-200 rounded-2xl p-5 shadow-sm space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-gavel"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-base text-gray-900">Kas Denda English Area</h3>
+                                <p class="text-xs text-gray-500">Tebus denda pakai 50 XP agar catatanmu bersih kembali!</p>
+                            </div>
+                        </div>
+                        <div class="bg-red-50 rounded-xl p-3 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-red-800">Total Denda Saat Ini:</span>
+                            <span id="camp-fine-display" class="font-display font-extrabold text-base text-red-700">Rp 0</span>
+                        </div>
+                        <button onclick="payFineWithXP()" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs transition">
+                            Tebus Semua Denda (-50 XP)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TAB 5: KAMUS SAKU 150+ KATA & 6 TENSES INTI                -->
+        <!-- ========================================================== -->
+        <section id="tab-dictionary" class="tab-content hidden space-y-6">
+            <!-- Pencarian Kamus 30 Hari -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display font-extrabold text-xl text-gray-900">Kamus Saku Kurikulum 30 Hari (150+ Kosakata) 📖</h2>
+                        <p class="text-xs text-gray-500">Cari kata bahasa Inggris, cara baca Indonesia, atau artinya dari seluruh materi Hari 1–30.</p>
+                    </div>
+                    <div class="relative w-full sm:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400 text-xs"></i>
+                        <input id="dict-search-input" type="text" oninput="renderDictionary()" placeholder="Cari kata / arti / hari..." class="w-full pl-9 pr-4 py-2 bg-cream-100 border border-gray-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                </div>
+
+                <div id="dictionary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1">
+                    <!-- Diisi via JS -->
+                </div>
+            </div>
+
+            <!-- 6 Tenses Paling Terpakai untuk Speaking -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div>
+                    <h2 class="font-display font-extrabold text-xl text-gray-900">6 Tenses Inti untuk Percakapan Sehari-hari ⚡</h2>
+                    <p class="text-xs text-gray-500">Kuasai 6 pola waktu ini saja sudah cukup untuk memahami 90% percakapan harian di Kampung Inggris!</p>
+                </div>
+                <div id="core-tenses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Diisi via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-4 px-4 text-center text-xs text-gray-500 mt-auto">
+        <p><strong>Kampung Inggris Pare Digital</strong> • Kurikulum 30 Hari dari Nol Sampai Lancar Ngomong • Kediri, Jawa Timur</p>
+    </footer>
+
+    <!-- ========================================================== -->
+    <!-- SCRIPT DATA LENGKAP 30 HARI & LOGIKA APLIKASI              -->
+    <!-- ========================================================== -->
+    <script>
+        // ============================================================
+        // 1. DATABASE KURIKULUM LENGKAP 30 HARI (TANPA SINGKATAN)
+        // ============================================================
+        const CURRICULUM_30_DAYS = [
+            // --- PEKAN 1: SURVIVAL ENGLISH & PRONUNCIATION DARI NOL (HARI 1-7) ---
+            {
+                day: 1, week: 1,
+                title: "Alphabet, Spelling & Salam Sapaan di Camp",
+                target: "Mampu mengeja nama sendiri dalam bahasa Inggris dan menyapa teman sekamar dengan ramah.",
+                vocab: [
+                    { en: "Nice to meet you", read: "nais tu mit yu", id: "Senang bertemu denganmu", ex: "Hi, I am Budi. Nice to meet you!" },
+                    { en: "Spell", read: "spel", id: "Mengeja huruf", ex: "How do you spell your name?" },
+                    { en: "Roommate", read: "rum-meit", id: "Teman sekamar", ex: "Raka is my new roommate in Pare." },
+                    { en: "Where are you from?", read: "wer ar yu from", id: "Kamu berasal dari mana?", ex: "Hello! Where are you from?" },
+                    { en: "I am from...", read: "ai em from", id: "Saya berasal dari...", ex: "I am from Surabaya, East Java." }
+                ],
+                grammar: {
+                    title: "To Be (Am / Is / Are) untuk Perkenalan",
+                    formula: "I + am | You/We/They + are | He/She/It + is",
+                    desc: "Gunakan 'am' khusus untuk 'I' (saya). Jangan lupa menyertakan 'to be' saat menyebutkan nama, asal kota, atau sifat.",
+                    examples: [
+                        "I am a new student at Kampung Inggris.",
+                        "She is very friendly and helpful."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Tutor Dika", text: "Good morning! Welcome to Tulungrejo Camp. What is your name?" },
+                    { speaker: "Member", text: "Good morning, Sir! My name is Adi." },
+                    { speaker: "Tutor Dika", text: "How do you spell your name, Adi?" },
+                    { speaker: "Member", text: "It is A - D - I. I am from Bandung. Nice to meet you!" }
+                ],
+                quiz: [
+                    { q: "Lengkapi kalimat: 'Hello! I ___ a new member in this camp.'", opts: ["is", "am", "are"], ans: 1 },
+                    { q: "Apa arti dari 'How do you spell your name?'", opts: ["Siapa nama panjangmu?", "Bagaimana cara mengeja namamu?", "Dari mana asalmu?"], ans: 1 },
+                    { q: "Jika teman berkata 'Nice to meet you', jawaban paling tepat adalah...", opts: ["Nice to meet you too!", "I am fine, thank you.", "See you yesterday."], ans: 0 }
+                ]
+            },
+            {
+                day: 2, week: 1,
+                title: "Numbers, Age & Asking Price di Warung Pare",
+                target: "Menyebutkan angka 1–1000, umur, serta menanyakan harga makanan atau sewa sepeda.",
+                vocab: [
+                    { en: "How much is this?", read: "hau mac iz dis", id: "Berapa harga ini?", ex: "Excuse me, how much is this iced tea?" },
+                    { en: "Thousand", read: "tau-zen", id: "Ribu", ex: "Nasi pecel in Pare is only ten thousand rupiah." },
+                    { en: "Cheap", read: "cip", id: "Murah", ex: "The food here is very delicious and cheap!" },
+                    { en: "Expensive", read: "iks-pen-siv", id: "Mahal", ex: "That mountain bike is too expensive for me." },
+                    { en: "Change", read: "ceinj", id: "Uang kembalian", ex: "Keep the change, thank you!" }
+                ],
+                grammar: {
+                    title: "Bertanya Harga (How much is / are)",
+                    formula: "How much is + benda tunggal | How much are + benda jamak",
+                    desc: "Gunakan 'is' jika barangnya hanya satu, dan 'are' jika barangnya lebih dari satu.",
+                    examples: [
+                        "How much is one glass of orange juice?",
+                        "How much are these two fried bananas?"
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Member", text: "Excuse me, Mbak. How much is a plate of Nasi Pecel?" },
+                    { speaker: "Mbak Sari", text: "It is only eight thousand rupiah. Do you want spicy or not?" },
+                    { speaker: "Member", text: "Not too spicy, please. And one iced tea." },
+                    { speaker: "Mbak Sari", text: "Sure! The total is eleven thousand rupiah." }
+                ],
+                quiz: [
+                    { q: "Bagaimana cara mengucapkan '15.000 rupiah' dalam bahasa Inggris?", opts: ["Fifteen hundred rupiah", "Fifteen thousand rupiah", "Fifty thousand rupiah"], ans: 1 },
+                    { q: "Kalimat yang benar untuk menanyakan harga sebuah buku adalah...", opts: ["How much is this book?", "How many is this book?", "How much are this book?"], ans: 0 },
+                    { q: "Lawan kata dari 'Expensive' (mahal) adalah...", opts: ["Delicious", "Cheap", "Heavy"], ans: 1 }
+                ]
+            },
+            {
+                day: 3, week: 1,
+                title: "Telling Time & Jadwal Kelas Pagi",
+                target: "Menanyakan dan menyebutkan jam dengan lancar agar tidak telat masuk kelas.",
+                vocab: [
+                    { en: "What time is it?", read: "wat taim iz it", id: "Jam berapa sekarang?", ex: "Wake up! What time is it now?" },
+                    { en: "O'clock", read: "e-klok", id: "Jam tepat (menit 00)", ex: "Our morning class starts at seven o'clock." },
+                    { en: "Half past", read: "haf past", id: "Lewat 30 menit (setengah)", ex: "It is half past five in the morning." },
+                    { en: "On time", read: "on taim", id: "Tepat waktu", ex: "Camp members must arrive on time." },
+                    { en: "Late", read: "leit", id: "Terlambat", ex: "I am sorry I am late, Tutor!" }
+                ],
+                grammar: {
+                    title: "Menyebutkan Waktu (At + Jam)",
+                    formula: "Subject + Verb + at + [Jam]",
+                    desc: "Selalu gunakan kata depan 'at' sebelum menyebutkan jam spesifik suatu kegiatan.",
+                    examples: [
+                        "We study vocabulary at 5:00 AM.",
+                        "The evening class finishes at half past eight."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Roommate", text: "Hey, wake up! What time is it right now?" },
+                    { speaker: "Member", text: "Oh no! It is half past six! Our class starts at seven o'clock." },
+                    { speaker: "Roommate", text: "Hurry up! Let's take a bath and ride our bicycles." },
+                    { speaker: "Member", text: "Okay, I will be ready in ten minutes!" }
+                ],
+                quiz: [
+                    { q: "Kata depan yang wajib dipakai sebelum menyebutkan jam adalah...", opts: ["in", "on", "at"], ans: 2 },
+                    { q: "'Half past seven' artinya jam...", opts: ["07.15", "07.30", "06.30"], ans: 1 },
+                    { q: "Ungkapan meminta maaf karena terlambat masuk kelas adalah...", opts: ["I am sorry I am late.", "I am sorry I am on time.", "I am sorry I am early."], ans: 0 }
+                ]
+            },
+            {
+                day: 4, week: 1,
+                title: "Survival Phrases: Saat Tidak Paham & Minta Diulang",
+                target: "Tetap percaya diri bicara bahasa Inggris meskipun lawan bicara ngomong terlalu cepat.",
+                vocab: [
+                    { en: "Could you repeat that?", read: "kud yu ri-pit det", id: "Bisakah kamu mengulanginya?", ex: "Sorry, could you repeat that slowly?" },
+                    { en: "Slowly", read: "slou-li", id: "Dengan pelan", ex: "Please speak slowly, I am still learning." },
+                    { en: "What does it mean?", read: "wat daz it min", id: "Apa artinya itu?", ex: "I heard a new word. What does it mean?" },
+                    { en: "I don't understand", read: "ai dont an-der-stend", id: "Saya tidak mengerti", ex: "Excuse me, I don't understand this formula." },
+                    { en: "How do you say...?", read: "hau du yu sei", id: "Bagaimana cara bilang...?", ex: "How do you say 'sepeda ontel' in English?" }
+                ],
+                grammar: {
+                    title: "Kalimat Sopan dengan 'Could you...'",
+                    formula: "Could you + Verb 1 + please?",
+                    desc: "Gunakan 'Could you' untuk meminta bantuan kepada tutor atau orang baru secara sopan.",
+                    examples: [
+                        "Could you speak a little bit slowly, please?",
+                        "Could you write that word on the whiteboard?"
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Tutor Dika", text: "Today we are going to brainstorm some idioms." },
+                    { speaker: "Member", text: "Excuse me, Sir. I don't understand. What does 'idiom' mean?" },
+                    { speaker: "Tutor Dika", text: "An idiom is a phrase with a special meaning, like 'piece of cake'." },
+                    { speaker: "Member", text: "Oh, I get it! Thank you for explaining clearly." }
+                ],
+                quiz: [
+                    { q: "Jika tutor bicara terlalu cepat, kalimat sopan yang kamu ucapkan adalah...", opts: ["Stop talking fast!", "Could you speak slowly, please?", "I don't care."], ans: 1 },
+                    { q: "Untuk menanyakan arti sebuah kata dalam bahasa Inggris, ucapkan...", opts: ["What does it mean?", "What time is it?", "Where is it?"], ans: 0 },
+                    { q: "Setelah 'Could you', kata kerja yang digunakan adalah...", opts: ["Verb 1 (bentuk dasar)", "Verb 2 (lampau)", "Verb-ing"], ans: 0 }
+                ]
+            },
+            {
+                day: 5, week: 1,
+                title: "Family & Friends: Menceritakan Orang Terdekat",
+                target: "Memperkenalkan anggota keluarga dan sahabat kepada teman-teman di Pare.",
+                vocab: [
+                    { en: "Parents", read: "pe-rents", id: "Orang tua (ayah & ibu)", ex: "My parents support me to study in Pare." },
+                    { en: "Siblings", read: "sib-lings", id: "Saudara kandung", ex: "I have two siblings, one brother and one sister." },
+                    { en: "Older brother", read: "ol-der bra-der", id: "Kakak laki-laki", ex: "My older brother works as an engineer." },
+                    { en: "Younger sister", read: "yang-ger sis-ter", id: "Adik perempuan", ex: "My younger sister is still in high school." },
+                    { en: "Close friend", read: "klous frend", id: "Sahabat dekat", ex: "Sari became my close friend at the camp." }
+                ],
+                grammar: {
+                    title: "Kepemilikan dengan Have / Has",
+                    formula: "I/You/We/They + have | He/She/It + has",
+                    desc: "Gunakan 'have' atau 'has' untuk menyatakan jumlah saudara atau barang yang dimiliki.",
+                    examples: [
+                        "I have one younger sister.",
+                        "She has a very big family in Medan."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Sari", text: "Do you have any siblings, Adi?" },
+                    { speaker: "Member", text: "Yes, I have one older brother and one younger sister." },
+                    { speaker: "Sari", text: "That's nice! Are you the second child in your family?" },
+                    { speaker: "Member", text: "Yes, I am! How about you, Sari?" }
+                ],
+                quiz: [
+                    { q: "Pilih kata yang tepat: 'Raka ___ two younger brothers.'", opts: ["have", "has", "having"], ans: 1 },
+                    { q: "Kata bahasa Inggris untuk 'saudara kandung' adalah...", opts: ["Parents", "Cousins", "Siblings"], ans: 2 },
+                    { q: "Arti dari 'Older sister' adalah...", opts: ["Adik perempuan", "Kakak perempuan", "Bibi"], ans: 1 }
+                ]
+            },
+            {
+                day: 6, week: 1,
+                title: "Directions & Tempat Hits di Kampung Inggris",
+                target: "Menanyakan dan menunjukkan arah jalan di sekitar Tulungrejo & Jl. Brawijaya.",
+                vocab: [
+                    { en: "Go straight", read: "gou streit", id: "Jalan lurus", ex: "Go straight along Brawijaya Street." },
+                    { en: "Turn left", read: "tern left", id: "Belok kiri", ex: "Turn left at the T-junction." },
+                    { en: "Turn right", read: "tern rait", id: "Belok kanan", ex: "Turn right after the mosque." },
+                    { en: "Across from", read: "e-kros from", id: "Di seberang", ex: "The laundry is across from our camp." },
+                    { en: "Corner", read: "kor-ner", id: "Pojok / sudut jalan", ex: "There is a coffee stall on the corner." }
+                ],
+                grammar: {
+                    title: "Kalimat Perintah Arah (Imperative)",
+                    formula: "Verb 1 + Direction / Preposition",
+                    desc: "Saat memberi petunjuk jalan, langsung mulai kalimat dengan kata kerja bentuk pertama tanpa subjek.",
+                    examples: [
+                        "Go straight for two hundred meters.",
+                        "Turn left near the minimarket."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "New Student", text: "Excuse me, where is the nearest ATM?" },
+                    { speaker: "Member", text: "It is very close. Just go straight from here." },
+                    { speaker: "New Student", text: "Okay, go straight, and then?" },
+                    { speaker: "Member", text: "Turn right at the corner. The ATM is across from the bakery." }
+                ],
+                quiz: [
+                    { q: "Apa arti dari 'Turn left at the corner'?", opts: ["Belok kanan di perempatan", "Belok kiri di pojok jalan", "Jalan lurus sampai ujung"], ans: 1 },
+                    { q: "'Across from' artinya...", opts: ["Di belakang", "Di samping", "Di seberang"], ans: 2 },
+                    { q: "Untuk menyuruh orang berjalan lurus, ucapkan...", opts: ["Go straight", "Going straight", "Went straight"], ans: 0 }
+                ]
+            },
+            {
+                day: 7, week: 1,
+                title: "Week 1 Review: Nongkrong & Small Talk di Pare",
+                target: "Menggabungkan semua materi Pekan 1 dalam obrolan santai di warung kopi.",
+                vocab: [
+                    { en: "How is it going?", read: "hau iz it gou-ing", id: "Apa kabar / gimana kabarnya?", ex: "Hey bro! How is it going today?" },
+                    { en: "Pretty good", read: "pri-ti gud", id: "Sangat baik / lumayan bagus", ex: "I am doing pretty good, thanks!" },
+                    { en: "By the way", read: "bai de wei", id: "Ngomong-ngomong", ex: "By the way, where are we going tonight?" },
+                    { en: "Hang out", read: "heng aut", id: "Nongkrong santai", ex: "Let's hang out after the night class." },
+                    { en: "Treat", read: "trit", id: "Mentraktir", ex: "Today is my birthday, so it is my treat!" }
+                ],
+                grammar: {
+                    title: "Gabungan To Be & Simple Questions",
+                    formula: "Wh-Question + To Be / Do + Subject?",
+                    desc: "Gunakan kata tanya (What, Where, How) di awal kalimat untuk membuka obrolan akrab.",
+                    examples: [
+                        "How is your first week in Kampung Inggris?",
+                        "Where do you usually have breakfast?"
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Tutor Dika", text: "Hey! How is it going? You survived Week 1!" },
+                    { speaker: "Member", text: "Pretty good, Sir! I feel more confident speaking English now." },
+                    { speaker: "Tutor Dika", text: "Awesome! By the way, let's hang out at the coffee shop tonight." },
+                    { speaker: "Member", text: "Sounds great! See you at eight o'clock!" }
+                ],
+                quiz: [
+                    { q: "Ungkapan kasual untuk menanyakan kabar teman adalah...", opts: ["How is it going?", "How much is it?", "Where are you going?"], ans: 0 },
+                    { q: "Arti dari kata 'By the way' adalah...", opts: ["Di pinggir jalan", "Ngomong-ngomong", "Sampai jumpa"], ans: 1 },
+                    { q: "Jika teman bilang 'It is my treat!', artinya dia...", opts: ["Meminta bantuan", "Mentraktir kamu", "Ingin pulang"], ans: 1 }
+                ]
+            },
+
+            // --- PEKAN 2: DAILY ROUTINE & TENSES INTI (HARI 8-14) ---
+            {
+                day: 8, week: 2,
+                title: "My Daily Routine in Pare (Subuh sampai Malam)",
+                target: "Menceritakan aktivitas rutin sehari-hari dengan lancar.",
+                vocab: [
+                    { en: "Wake up", read: "weik ap", id: "Bangun tidur", ex: "I always wake up at half past four." },
+                    { en: "Take a bath", read: "teik e bat", id: "Mandi", ex: "I take a bath before going to the mosque." },
+                    { en: "Have breakfast", read: "hev brek-fest", id: "Sarapan", ex: "We usually have breakfast at 6:30 AM." },
+                    { en: "Attend class", read: "e-tend klas", id: "Menghadiri kelas", ex: "I attend four classes every day." },
+                    { en: "Take a nap", read: "teik e nep", id: "Tidur siang sebentar", ex: "After lunch, I take a nap for thirty minutes." }
+                ],
+                grammar: {
+                    title: "Simple Present Tense (Kebiasaan Rutin)",
+                    formula: "I/You/We/They + V1 | He/She/It + V1(-s/-es)",
+                    desc: "Gunakan Simple Present untuk kegiatan yang berulang setiap hari. Tambahkan -s/-es jika subjeknya tunggal (He/She).",
+                    examples: [
+                        "I wake up early and memorize five new words.",
+                        "Raka rides his bicycle to class every morning."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Sari", text: "What is your daily routine at the camp?" },
+                    { speaker: "Member", text: "I wake up at 4:30 AM, then I join Subuh vocabulary class." },
+                    { speaker: "Sari", text: "Do you take a nap in the afternoon?" },
+                    { speaker: "Member", text: "Yes, I usually take a nap before my evening speaking club." }
+                ],
+                quiz: [
+                    { q: "Pilih bentuk kata kerja yang benar: 'She ___ to class every morning.'", opts: ["go", "goes", "going"], ans: 1 },
+                    { q: "Arti dari frasa 'Take a nap' adalah...", opts: ["Tidur malam", "Tidur siang sebentar", "Begadang"], ans: 1 },
+                    { q: "Untuk menyatakan sarapan dalam bahasa Inggris yang natural adalah...", opts: ["Eat morning", "Have breakfast", "Drink food"], ans: 1 }
+                ]
+            },
+            {
+                day: 9, week: 2,
+                title: "What Are You Doing? (Aktivitas Sedang Berlangsung)",
+                target: "Menjelaskan apa yang sedang dilakukan saat ini juga.",
+                vocab: [
+                    { en: "Right now", read: "rait nau", id: "Sekarang juga", ex: "I am practicing my English right now." },
+                    { en: "Memorize", read: "me-me-raiz", id: "Menghafal", ex: "They are memorizing new idioms in the yard." },
+                    { en: "Prepare", read: "pri-per", id: "Mempersiapkan", ex: "We are preparing for tomorrow's presentation." },
+                    { en: "Look for", read: "luk for", id: "Mencari", ex: "I am looking for my dictionary." },
+                    { en: "Chatting", read: "ce-ting", id: "Mengobrol santai", ex: "The students are chatting in English." }
+                ],
+                grammar: {
+                    title: "Present Continuous Tense (Sedang Terjadi)",
+                    formula: "Subject + am/is/are + Verb-ing",
+                    desc: "Wajib gunakan 'to be' (am/is/are) diikuti kata kerja berakhiran -ing untuk aktivitas yang sedang berlangsung.",
+                    examples: [
+                        "I am writing a short story in my notebook.",
+                        "The tutor is checking our pronunciation."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Tutor Dika", text: "Hi Adi! What are you doing under the tree?" },
+                    { speaker: "Member", text: "Hello, Sir! I am memorizing ten new verbs for tomorrow." },
+                    { speaker: "Tutor Dika", text: "Great job! Where is your roommate?" },
+                    { speaker: "Member", text: "He is buying some snacks across the street." }
+                ],
+                quiz: [
+                    { q: "Lengkapi kalimat: 'Listen! The tutor ___ explaining the rule.'", opts: ["is", "are", "am"], ans: 0 },
+                    { q: "Kata 'Look for' artinya...", opts: ["Melihat ke atas", "Mencari", "Menjaga"], ans: 1 },
+                    { q: "Manakah kalimat Present Continuous yang benar?", opts: ["We studying English now.", "We are study English now.", "We are studying English now."], ans: 2 }
+                ]
+            },
+            {
+                day: 10, week: 2,
+                title: "Hobbies, Interests & Likes/Dislikes",
+                target: "Menceritakan hobi dan hal yang disukai maupun tidak disukai.",
+                vocab: [
+                    { en: "Be fond of", read: "bi fond ov", id: "Sangat menyukai", ex: "I am fond of playing badminton in the afternoon." },
+                    { en: "Spare time", read: "sper taim", id: "Waktu luang", ex: "What do you usually do in your spare time?" },
+                    { en: "Can't stand", read: "kant stend", id: "Tidak tahan / sangat tidak suka", ex: "I can't stand waiting in a long line." },
+                    { en: "Prefer", read: "pri-fer", id: "Lebih memilih / lebih suka", ex: "I prefer iced coffee to hot tea." },
+                    { en: "Interested in", read: "in-tres-ted in", id: "Tertarik pada", ex: "I am interested in learning public speaking." }
+                ],
+                grammar: {
+                    title: "Menyatakan Kesukaan (Like / Enjoy / Interested in + V-ing)",
+                    formula: "Subject + like/enjoy + Verb-ing",
+                    desc: "Setelah kata 'enjoy', 'fond of', atau 'interested in', ubah kata kerja menjadi bentuk -ing (Gerund).",
+                    examples: [
+                        "I enjoy cycling around Tulungrejo village.",
+                        "She is interested in watching English movies."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Sari", text: "What do you like doing in your spare time, Adi?" },
+                    { speaker: "Member", text: "I enjoy reading comics and playing acoustic guitar." },
+                    { speaker: "Sari", text: "Really? I am fond of singing! Let's jam together tonight." },
+                    { speaker: "Member", text: "Awesome! That will be super fun." }
+                ],
+                quiz: [
+                    { q: "Pilih bentuk yang tepat: 'I enjoy ___ English songs.'", opts: ["listen", "listening", "listened"], ans: 1 },
+                    { q: "Arti dari 'Spare time' adalah...", opts: ["Waktu tidur", "Waktu luang", "Waktu ujian"], ans: 1 },
+                    { q: "Jika kamu lebih suka teh daripada kopi, ucapkan...", opts: ["I prefer tea to coffee.", "I prefer tea than coffee.", "I can't stand tea."], ans: 0 }
+                ]
+            },
+            {
+                day: 11, week: 2,
+                title: "Telling Past Stories: Cerita Kemarin & Akhir Pekan",
+                target: "Menceritakan pengalaman yang sudah terjadi di masa lampau.",
+                vocab: [
+                    { en: "Yesterday", read: "yes-ter-dei", id: "Kemarin", ex: "Yesterday, we visited Simpang Lima Gumul." },
+                    { en: "Last weekend", read: "last wik-end", id: "Akhir pekan lalu", ex: "Last weekend, I went to Mount Kelud with camp friends." },
+                    { en: "Unforgettable", read: "an-for-ge-te-bel", id: "Tak terlupakan", ex: "It was an unforgettable trip!" },
+                    { en: "Bought", read: "bot", id: "Membeli (Verb 2 dari buy)", ex: "I bought some souvenirs in Kediri." },
+                    { en: "Went", read: "went", id: "Pergi (Verb 2 dari go)", ex: "We went there by motorcycle." }
+                ],
+                grammar: {
+                    title: "Simple Past Tense (Kejadian Lampau)",
+                    formula: "Subject + Verb 2 (Regular -ed / Irregular)",
+                    desc: "Gunakan Verb 2 untuk semua subjek saat menceritakan kejadian kemarin, tadi pagi, atau minggu lalu.",
+                    examples: [
+                        "We watched a movie together last night.",
+                        "I ate delicious pecel tumpang yesterday."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Tutor Dika", text: "How was your weekend, Adi? Where did you go?" },
+                    { speaker: "Member", text: "It was amazing, Sir! I went to Simpang Lima Gumul with my roommates." },
+                    { speaker: "Tutor Dika", text: "Nice! Did you take many pictures there?" },
+                    { speaker: "Member", text: "Yes, we took a lot of photos and ate local street food." }
+                ],
+                quiz: [
+                    { q: "Bentuk Verb 2 dari 'go' adalah...", opts: ["goed", "went", "gone"], ans: 1 },
+                    { q: "Lengkapi kalimat: 'Last night, I ___ very tired.'", opts: ["am", "was", "were"], ans: 1 },
+                    { q: "Arti kata 'Unforgettable' adalah...", opts: ["Membosankan", "Tak terlupakan", "Terlupakan"], ans: 1 }
+                ]
+            },
+            {
+                day: 12, week: 2,
+                title: "Future Plans & Goals: Rencana Setelah Lulus Pare",
+                target: "Mengungkapkan rencana masa depan dan cita-cita dengan percaya diri.",
+                vocab: [
+                    { en: "Plan to", read: "plen tu", id: "Berencana untuk", ex: "I plan to apply for a scholarship next year." },
+                    { en: "Achieve", read: "e-civ", id: "Mencapai / meraih", ex: "I want to achieve a high TOEFL score." },
+                    { en: "Improve", read: "im-pruv", id: "Meningkatkan / memperbaiki", ex: "I am going to improve my speaking fluency." },
+                    { en: "Abroad", read: "e-brod", id: "Luar negeri", ex: "My dream is to study abroad." },
+                    { en: "Hopefully", read: "houp-fu-li", id: "Semoga / mudah-mudahan", ex: "Hopefully, I can speak fluently in 30 days." }
+                ],
+                grammar: {
+                    title: "Future Plans (Will vs Be Going To)",
+                    formula: "Subject + will / am-is-are going to + Verb 1",
+                    desc: "Gunakan 'going to' untuk rencana yang sudah dipersiapkan, dan 'will' untuk keputusan spontan atau janji.",
+                    examples: [
+                        "I am going to take an IELTS test next month.",
+                        "I will never give up practicing English!"
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Sari", text: "What are you going to do after finishing this 30-day program?" },
+                    { speaker: "Member", text: "I am going to apply for an international company in Jakarta." },
+                    { speaker: "Sari", text: "That's a great goal! Do you want to work abroad someday?" },
+                    { speaker: "Member", text: "Yes! Hopefully, I will get the opportunity next year." }
+                ],
+                quiz: [
+                    { q: "Kata 'Abroad' memiliki arti...", opts: ["Luar kota", "Luar negeri", "Dalam negeri"], ans: 1 },
+                    { q: "Lengkapi kalimat: 'She is going to ___ her English skills.'", opts: ["improve", "improved", "improving"], ans: 0 },
+                    { q: "Kata yang tepat untuk menyatakan 'Semoga' di awal kalimat adalah...", opts: ["Suddenly", "Hopefully", "Yesterday"], ans: 1 }
+                ]
+            },
+            {
+                day: 13, week: 2,
+                title: "Health, Feelings & Kondisi Tubuh",
+                target: "Menjelaskan kondisi kesehatan atau perasaan saat sedang sakit atau lelah.",
+                vocab: [
+                    { en: "Under the weather", read: "an-der de we-der", id: "Kurang enak badan", ex: "I am feeling a bit under the weather today." },
+                    { en: "Headache", read: "hed-eik", id: "Sakit kepala", ex: "I have a terrible headache because I slept late." },
+                    { en: "Sore throat", read: "sor trout", id: "Sakit tenggorokan", ex: "Drink warm water if you have a sore throat." },
+                    { en: "Exhausted", read: "ig-zos-ted", id: "Sangat kelelahan", ex: "We felt exhausted after full-day classes." },
+                    { en: "Get well soon", read: "get wel sun", id: "Semoga lekas sembuh", ex: "Take a rest and get well soon!" }
+                ],
+                grammar: {
+                    title: "Memberi Saran Kesehatan (Should / Shouldn't)",
+                    formula: "Subject + should / shouldn't + Verb 1",
+                    desc: "Gunakan 'should' (sebaiknya) untuk memberikan nasihat yang baik kepada teman.",
+                    examples: [
+                        "You should drink more water and take some medicine.",
+                        "You shouldn't stay up too late tonight."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Roommate", text: "You look pale today, Adi. Are you okay?" },
+                    { speaker: "Member", text: "I am feeling a bit under the weather. I have a sore throat." },
+                    { speaker: "Roommate", text: "Oh no! You should take a rest and drink warm honey lemon." },
+                    { speaker: "Member", text: "Thank you for caring. I will rest after this class." }
+                ],
+                quiz: [
+                    { q: "Idiom 'Under the weather' artinya...", opts: ["Kehujanan", "Kurang enak badan", "Sangat bersemangat"], ans: 1 },
+                    { q: "Kalimat saran yang tepat untuk teman yang sakit kepala adalah...", opts: ["You should take a rest.", "You should eat spicy food.", "You should run fast."], ans: 0 },
+                    { q: "Arti dari 'Sore throat' adalah...", opts: ["Sakit gigi", "Sakit perut", "Sakit tenggorokan"], ans: 2 }
+                ]
+            },
+            {
+                day: 14, week: 2,
+                title: "Week 2 Review: Mini Presentation Tentang Diri Sendiri",
+                target: "Menyusun monolog 1 menit tentang rutinitas, masa lalu, dan impian.",
+                vocab: [
+                    { en: "First of all", read: "ferst ov ol", id: "Pertama-tama", ex: "First of all, let me introduce myself." },
+                    { en: "Besides that", read: "bi-saidz det", id: "Selain itu", ex: "Besides that, I also love learning new cultures." },
+                    { en: "In addition", read: "in e-di-syen", id: "Sebagai tambahan", ex: "In addition, Pare taught me discipline." },
+                    { en: "Therefore", read: "der-for", id: "Oleh karena itu", ex: "Therefore, I practice speaking every day." },
+                    { en: "In conclusion", read: "in kon-klu-syen", id: "Kesimpulannya", ex: "In conclusion, practice makes perfect!" }
+                ],
+                grammar: {
+                    title: "Kata Penghubung Presentasi (Signposting Words)",
+                    formula: "First of all, ... | Besides that, ... | In conclusion, ...",
+                    desc: "Gunakan kata penghubung ini agar kalimatmu terdengar terstruktur seperti pembicara profesional.",
+                    examples: [
+                        "First of all, thank you for giving me this chance.",
+                        "In conclusion, I am proud to be part of this camp."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Tutor Dika", text: "Okay Adi, give us a short summary of your journey so far!" },
+                    { speaker: "Member", text: "First of all, I came here two weeks ago with zero confidence." },
+                    { speaker: "Member", text: "Besides that, I learned how to use daily tenses properly." },
+                    { speaker: "Tutor Dika", text: "Bravo! Your progress in two weeks is extraordinary!" }
+                ],
+                quiz: [
+                    { q: "Kata penghubung untuk mengawali presentasi adalah...", opts: ["In conclusion", "First of all", "Therefore"], ans: 1 },
+                    { q: "Arti dari 'Therefore' adalah...", opts: ["Oleh karena itu", "Meskipun demikian", "Sebaliknya"], ans: 0 },
+                    { q: "Frasa untuk menutup kesimpulan bicara adalah...", opts: ["Besides that", "In conclusion", "First of all"], ans: 1 }
+                ]
+            },
+
+            // --- PEKAN 3: EXPRESSING OPINIONS & STORYTELLING (HARI 15-21) ---
+            {
+                day: 15, week: 3,
+                title: "Asking & Giving Opinions (Menyampaikan Pendapat)",
+                target: "Berani menyampaikan pendapat dalam diskusi kelompok di kelas speaking.",
+                vocab: [
+                    { en: "In my opinion", read: "in mai o-pi-nyen", id: "Menurut pendapat saya", ex: "In my opinion, speaking is more important than memorizing." },
+                    { en: "From my point of view", read: "from mai point ov vyu", id: "Dari sudut pandang saya", ex: "From my point of view, English is a bridge to the world." },
+                    { en: "What do you think?", read: "wat du yu tingk", id: "Bagaimana menurutmu?", ex: "What do you think about our new camp rule?" },
+                    { en: "Definitely", read: "de-fi-net-li", id: "Pasti / tentu saja", ex: "That is definitely a brilliant idea!" },
+                    { en: "Reason", read: "ri-zen", id: "Alasan", ex: "There are two main reasons why I agree." }
+                ],
+                grammar: {
+                    title: "Pola Menyampaikan Pendapat + Alasan",
+                    formula: "In my opinion, [Pendapat] because [Alasan].",
+                    desc: "Jangan hanya menjawab 'Yes' atau 'No'. Biasakan menambah kata 'because' untuk memperpanjang bicaramu.",
+                    examples: [
+                        "In my opinion, learning in Pare is effective because of the English Area.",
+                        "I think morning class is the best because our brain is still fresh."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Tutor Dika", text: "What do you think about the 'No Indonesian' fine rule?" },
+                    { speaker: "Member", text: "In my opinion, it is a great rule because it forces us to practice." },
+                    { speaker: "Tutor Dika", text: "Have you ever paid the fine?" },
+                    { speaker: "Member", text: "Yes, twice! Haha, so now I am very careful." }
+                ],
+                quiz: [
+                    { q: "Cara natural menanyakan pendapat teman adalah...", opts: ["What do you think?", "What do you doing?", "What is your name?"], ans: 0 },
+                    { q: "Arti dari 'From my point of view' adalah...", opts: ["Dari kejauhan", "Dari sudut pandang saya", "Menurut orang lain"], ans: 1 },
+                    { q: "Agar jawabanmu tidak pendek, sambungkan pendapat dengan kata...", opts: ["because", "yesterday", "tomorrow"], ans: 0 }
+                ]
+            },
+            {
+                day: 16, week: 3,
+                title: "Agreeing & Disagreeing Politely (Setuju & Tidak Setuju)",
+                target: "Menanggapi pendapat orang lain secara sopan dan elegan tanpa menyinggung.",
+                vocab: [
+                    { en: "I couldn't agree more", read: "ai ku-dent e-gri mor", id: "Saya sangat setuju sekali", ex: "I couldn't agree more with your statement!" },
+                    { en: "That makes sense", read: "det meiks sens", id: "Itu masuk akal", ex: "Hmm, that makes sense to me." },
+                    { en: "I see your point, but...", read: "ai si yor point bat", id: "Saya paham maksudmu, tapi...", ex: "I see your point, but we also need grammar." },
+                    { en: "I beg to differ", read: "ai beg tu di-fer", id: "Saya izin berbeda pendapat", ex: "Respectfully, I beg to differ on that topic." },
+                    { en: "Fair enough", read: "fer i-naf", id: "Cukup adil / bisa diterima", ex: "Fair enough, let's try your suggestion first." }
+                ],
+                grammar: {
+                    title: "Menolak Pendapat Secara Halus (Soft Disagreement)",
+                    formula: "I see your point, but + [Pendapat Alternatif]",
+                    desc: "Di budaya berbahasa Inggris, hindari berkata 'You are wrong!'. Gunakan frasa 'I see your point, but...' agar tetap sopan.",
+                    examples: [
+                        "I see your point, but studying at night is also effective for me.",
+                        "That makes sense, however we need more time to prepare."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Sari", text: "I think grammar is boring. We should only focus on speaking!" },
+                    { speaker: "Member", text: "I see your point, but basic grammar helps people understand us clearly." },
+                    { speaker: "Sari", text: "That makes sense! So we need a balance between both." },
+                    { speaker: "Member", text: "I couldn't agree more!" }
+                ],
+                quiz: [
+                    { q: "Apa makna dari 'I couldn't agree more'?", opts: ["Saya tidak setuju sama sekali", "Saya sangat setuju sekali", "Saya ragu-ragu"], ans: 1 },
+                    { q: "Cara paling sopan untuk tidak setuju dengan teman adalah...", opts: ["You are totally wrong!", "I see your point, but...", "Shut up!"], ans: 1 },
+                    { q: "'That makes sense' artinya...", opts: ["Itu tidak jelas", "Itu masuk akal", "Itu terlalu mahal"], ans: 1 }
+                ]
+            },
+            {
+                day: 17, week: 3,
+                title: "Making Comparisons: Membandingkan Dua Hal",
+                target: "Membandingkan kota, makanan, atau metode belajar menggunakan Comparative & Superlative.",
+                vocab: [
+                    { en: "Better than", read: "be-ter den", id: "Lebih baik daripada", ex: "My speaking today is much better than last week." },
+                    { en: "More crowded", read: "mor krau-ded", id: "Lebih ramai", ex: "Jakarta is much more crowded than Pare." },
+                    { en: "Peaceful", read: "pis-ful", id: "Tenang / damai", ex: "Living in Pare feels so peaceful." },
+                    { en: "The best", read: "de best", id: "Yang paling baik", ex: "This is the best learning experience in my life." },
+                    { en: "Similar to", read: "si-mi-ler tu", id: "Mirip dengan", ex: "The weather here is similar to my hometown." }
+                ],
+                grammar: {
+                    title: "Comparative (-er / more) & Superlative (-est / most)",
+                    formula: "1 suku kata: Adj + -er + than | 2+ suku kata: more + Adj + than",
+                    desc: "Gunakan akhiran -er untuk kata pendek (faster, cheaper) dan 'more' untuk kata panjang (more comfortable).",
+                    examples: [
+                        "Riding a bicycle is healthier than riding a motorbike.",
+                        "Nasi pecel is the most famous food in Kediri."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Tutor Dika", text: "How do you compare living in Pare with your hometown?" },
+                    { speaker: "Member", text: "Pare is much quieter and more peaceful than my city." },
+                    { speaker: "Tutor Dika", text: "What about the cost of living?" },
+                    { speaker: "Member", text: "The food here is definitely cheaper and very tasty!" }
+                ],
+                quiz: [
+                    { q: "Bentuk perbandingan yang benar untuk 'comfortable' adalah...", opts: ["comfortabler", "more comfortable", "most comfortable"], ans: 1 },
+                    { q: "Lengkapi kalimat: 'Today is ___ than yesterday.'", opts: ["good", "better", "best"], ans: 1 },
+                    { q: "Arti dari 'Peaceful' adalah...", opts: ["Bising", "Tenang / damai", "Mahal"], ans: 1 }
+                ]
+            },
+            {
+                day: 18, week: 3,
+                title: "Experience & Achievements (Present Perfect Tense)",
+                target: "Menceritakan pencapaian dan hal-hal yang sudah pernah dilakukan.",
+                vocab: [
+                    { en: "Have you ever...?", read: "hev yu e-ver", id: "Pernahkah kamu...?", ex: "Have you ever climbed Mount Bromo?" },
+                    { en: "Already", read: "ol-re-di", id: "Sudah", ex: "I have already finished my homework." },
+                    { en: "Not yet", read: "not yet", id: "Belum", ex: "Have you had dinner? Not yet!" },
+                    { en: "Since", read: "sins", id: "Sejak", ex: "I have lived in this camp since Monday." },
+                    { en: "For two weeks", read: "for tu wiks", id: "Selama dua minggu", ex: "We have studied together for two weeks." }
+                ],
+                grammar: {
+                    title: "Present Perfect Tense (Pengalaman & Durasi)",
+                    formula: "Subject + have/has + Verb 3",
+                    desc: "Gunakan pola ini untuk menyatakan pengalaman ('pernah') atau kegiatan yang dimulai di masa lalu dan masih berlanjut.",
+                    examples: [
+                        "I have memorized more than one hundred words.",
+                        "She has been in Kampung Inggris for three weeks."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Sari", text: "Have you ever tried Tumpang Rice near the market?" },
+                    { speaker: "Member", text: "Not yet! Is it delicious?" },
+                    { speaker: "Sari", text: "Yes! I have eaten there three times since I arrived." },
+                    { speaker: "Member", text: "Let's go there together after class!" }
+                ],
+                quiz: [
+                    { q: "Lengkapi pertanyaan pengalaman: '___ you ever visited Bali?'", opts: ["Did", "Have", "Are"], ans: 1 },
+                    { q: "Untuk menyatakan durasi 'selama 3 hari', gunakan kata...", opts: ["since", "for", "ago"], ans: 1 },
+                    { q: "Jika kamu belum melakukan sesuatu, jawaban singkatnya adalah...", opts: ["Not yet", "Already", "Since"], ans: 0 }
+                ]
+            },
+            {
+                day: 19, week: 3,
+                title: "Polite Requests & Offers (Meminta & Menawarkan Bantuan)",
+                target: "Meminta izin, meminjam barang, dan menawarkan bantuan dengan bahasa sopan.",
+                vocab: [
+                    { en: "Would you mind...?", read: "wud yu maind", id: "Apakah kamu keberatan jika...?", ex: "Would you mind opening the window?" },
+                    { en: "Do me a favor", read: "du mi e fei-ver", id: "Membantu saya", ex: "Could you do me a favor, please?" },
+                    { en: "May I borrow...?", read: "mei ai bo-rou", id: "Bolehkah saya meminjam...?", ex: "May I borrow your pen for a second?" },
+                    { en: "Let me help you", read: "let mi help yu", id: "Biar saya bantu kamu", ex: "Those books look heavy. Let me help you!" },
+                    { en: "No problem at all", read: "nou prob-lem et ol", id: "Sama sekali tidak masalah", ex: "Sure, no problem at all!" }
+                ],
+                grammar: {
+                    title: "Meminta Izin Sopan (May I / Could I)",
+                    formula: "May I / Could I + Verb 1 + Object?",
+                    desc: "Hindari memakai kata 'Give me...' secara langsung. Gunakan 'May I...' atau 'Could you...' agar terdengar berpendidikan.",
+                    examples: [
+                        "May I sit here next to you?",
+                        "Could you pass me the charger, please?"
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Member", text: "Excuse me, Sari. Could you do me a favor?" },
+                    { speaker: "Sari", text: "Sure! What can I do for you?" },
+                    { speaker: "Member", text: "May I borrow your bicycle to go to the laundry?" },
+                    { speaker: "Sari", text: "No problem at all! The key is on the table." }
+                ],
+                quiz: [
+                    { q: "Kalimat paling sopan untuk meminjam kamus teman adalah...", opts: ["Give me your dictionary!", "May I borrow your dictionary?", "I take your dictionary."], ans: 1 },
+                    { q: "Arti dari 'Do me a favor' adalah...", opts: ["Beri saya uang", "Tolong bantu saya", "Maafkan saya"], ans: 1 },
+                    { q: "Respon ramah saat seseorang berterima kasih atas bantuanmu adalah...", opts: ["No problem at all!", "You owe me.", "Never mind."], ans: 0 }
+                ]
+            },
+            {
+                day: 20, week: 3,
+                title: "Storytelling: Menceritakan Kejadian Lucu atau Menegangkan",
+                target: "Bercerita secara runtut menggunakan penanda waktu cerita.",
+                vocab: [
+                    { en: "At first", read: "et ferst", id: "Pada awalnya", ex: "At first, I was nervous to speak English." },
+                    { en: "Suddenly", read: "sa-den-li", id: "Tiba-tiba", ex: "Suddenly, my bicycle chain fell off!" },
+                    { en: "Fortunately", read: "for-cu-net-li", id: "Untungnya", ex: "Fortunately, a kind mechanic helped me." },
+                    { en: "Eventually", read: "i-ven-cu-e-li", id: "Pada akhirnya", ex: "Eventually, I arrived on time for the test." },
+                    { en: "Hilarious", read: "hi-le-ri-es", id: "Sangat lucu / kocak", ex: "That story was hilarious!" }
+                ],
+                grammar: {
+                    title: "Alur Cerita (Story Arc Connectors)",
+                    formula: "At first, ... -> Suddenly, ... -> Fortunately, ... -> Eventually, ...",
+                    desc: "Gunakan 4 kata kunci ini untuk membangun cerita yang seru dan mudah diikuti pendengar.",
+                    examples: [
+                        "At first, the sky was sunny. Suddenly, it rained heavily!",
+                        "Fortunately, I brought my raincoat in my bag."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Tutor Dika", text: "Tell us a funny moment since you arrived in Pare!" },
+                    { speaker: "Member", text: "At first, I thought 'pecel' was spicy, so I ordered 'not spicy'." },
+                    { speaker: "Member", text: "Suddenly, I bit a green chili! Fortunately, I had cold sweet tea." },
+                    { speaker: "Tutor Dika", text: "Haha, that is a classic Pare experience!" }
+                ],
+                quiz: [
+                    { q: "Kata yang artinya 'Tiba-tiba' dalam sebuah cerita adalah...", opts: ["Fortunately", "Suddenly", "Eventually"], ans: 1 },
+                    { q: "Arti dari kata 'Hilarious' adalah...", opts: ["Sangat sedih", "Sangat lucu", "Sangat marah"], ans: 1 },
+                    { q: "Kata 'Fortunately' digunakan untuk menceritakan hal yang...", opts: ["Menguntungkan / menyelamatkan", "Mengerikan", "Membosankan"], ans: 0 }
+                ]
+            },
+            {
+                day: 21, week: 3,
+                title: "Week 3 Review: Group Discussion & Problem Solving",
+                target: "Berdiskusi mencari solusi masalah bersama teman-teman camp.",
+                vocab: [
+                    { en: "Figure out", read: "fi-ger aut", id: "Menemukan solusi / memahami", ex: "Let's figure out how to solve this problem." },
+                    { en: "Come up with", read: "kam ap wit", id: "Menemukan ide", ex: "We need to come up with a creative topic." },
+                    { en: "Pros and cons", read: "pros en kons", id: "Kelebihan dan kekurangan", ex: "Let's discuss the pros and cons of social media." },
+                    { en: "Compromise", read: "kom-pro-maiz", id: "Berkompromi / jalan tengah", ex: "We reached a fair compromise." },
+                    { en: "Teamwork", read: "tim-werk", id: "Kerja sama tim", ex: "Great teamwork makes everything easier." }
+                ],
+                grammar: {
+                    title: "Mengajak Diskusi (Let's / Why don't we / How about)",
+                    formula: "Let's + V1 | How about + V-ing?",
+                    desc: "Gunakan ajakan kolaboratif saat berdiskusi agar suasana kelompok terasa hidup.",
+                    examples: [
+                        "Let's list the pros and cons on the board.",
+                        "How about practicing our dialogue twice?"
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Sari", text: "We need to come up with a topic for Friday's drama." },
+                    { speaker: "Member", text: "How about making a comedy about a new student in Pare?" },
+                    { speaker: "Sari", text: "I love that! Let's figure out the characters right now." },
+                    { speaker: "Member", text: "Great! Teamwork will make our show the best." }
+                ],
+                quiz: [
+                    { q: "Arti dari 'Pros and cons' adalah...", opts: ["Untung dan rugi / pro dan kontra", "Cepat dan lambat", "Tua dan muda"], ans: 0 },
+                    { q: "Lengkapi kalimat: 'How about ___ a short video?'", opts: ["make", "making", "made"], ans: 1 },
+                    { q: "Phrasal verb 'Come up with' artinya...", opts: ["Datang terlambat", "Menemukan ide / gagasan", "Menyerah"], ans: 1 }
+                ]
+            },
+
+            // --- PEKAN 4: DEBATE, PUBLIC SPEAKING & GRADUATION (HARI 22-30) ---
+            {
+                day: 22, week: 4,
+                title: "Hypothetical Situations (Pengandaian If Clause)",
+                target: "Berbicara tentang impian atau situasi pengandaian ('Jika saya...').",
+                vocab: [
+                    { en: "If I were you", read: "if ai wer yu", id: "Jika saya jadi kamu", ex: "If I were you, I would take that opportunity." },
+                    { en: "Imagine", read: "i-me-jin", id: "Bayangkan", ex: "Imagine speaking English fluently with foreigners!" },
+                    { en: "Opportunity", read: "o-por-cu-ni-ti", id: "Kesempatan / peluang", ex: "Don't waste this golden opportunity." },
+                    { en: "Confident", read: "kon-fi-dent", id: "Percaya diri", ex: "You will look more confident when you smile." },
+                    { en: "Fulfill", read: "ful-fil", id: "Memenuhi / mewujudkan", ex: "I want to fulfill my parents' dream." }
+                ],
+                grammar: {
+                    title: "Conditional Sentence Type 2 (Pengandaian)",
+                    formula: "If + Subject + Verb 2 (were), Subject + would + Verb 1",
+                    desc: "Gunakan pola ini untuk berandai-andai atau memberi saran mendalam ('If I were you, I would...').",
+                    examples: [
+                        "If I had a million dollars, I would build a free English school.",
+                        "If I were you, I would join the debate club."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Tutor Dika", text: "If you could travel anywhere in the world, where would you go?" },
+                    { speaker: "Member", text: "If I had the chance, I would visit London and Oxford University!" },
+                    { speaker: "Tutor Dika", text: "Why London?" },
+                    { speaker: "Member", text: "Because I want to experience British culture firsthand." }
+                ],
+                quiz: [
+                    { q: "Lengkapi kalimat pengandaian: 'If I ___ you, I would practice every day.'", opts: ["am", "was", "were"], ans: 2 },
+                    { q: "Setelah 'would', kata kerja yang dipakai adalah...", opts: ["Verb 1", "Verb 2", "Verb-ing"], ans: 0 },
+                    { q: "Arti dari kata 'Opportunity' adalah...", opts: ["Hambatan", "Kesempatan", "Kewajiban"], ans: 1 }
+                ]
+            },
+            {
+                day: 23, week: 4,
+                title: "Job Interview Basics: Menjawab Pertanyaan HRD",
+                target: "Memperkenalkan keunggulan diri secara profesional dalam wawancara kerja.",
+                vocab: [
+                    { en: "Strength", read: "strengt", id: "Kelebihan / kekuatan diri", ex: "My biggest strength is adaptability." },
+                    { en: "Weakness", read: "wik-nes", id: "Kelemahan diri", ex: "I am working hard to overcome my weakness." },
+                    { en: "Fast learner", read: "fast ler-ner", id: "Cepat belajar hal baru", ex: "I am a fast learner and a team player." },
+                    { en: "Responsibility", read: "ris-pon-si-bi-li-ti", id: "Tanggung jawab", ex: "I am ready to take on new responsibilities." },
+                    { en: "Hire", read: "ha-yer", id: "Mempekerjakan / merekrut", ex: "Why should we hire you?" }
+                ],
+                grammar: {
+                    title: "Menjual Keunggulan Diri (I am capable of / Experienced in)",
+                    formula: "I am good at / capable of + Verb-ing / Noun",
+                    desc: "Tunjukkan nilai tambah dirimu dengan kata-kata positif saat wawancara.",
+                    examples: [
+                        "I am capable of working under pressure.",
+                        "I am good at communicating with diverse people."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Interviewer", text: "Tell me about yourself and your greatest strength." },
+                    { speaker: "Member", text: "Thank you. I am a fast learner and very passionate about problem-solving." },
+                    { speaker: "Interviewer", text: "Why should we hire you for this position?" },
+                    { speaker: "Member", text: "Because I bring strong discipline and fluent English communication." }
+                ],
+                quiz: [
+                    { q: "Kata bahasa Inggris untuk 'Kelebihan diri' dalam interview adalah...", opts: ["Weakness", "Strength", "Salary"], ans: 1 },
+                    { q: "Arti dari 'Fast learner' adalah...", opts: ["Pelari cepat", "Orang yang cepat belajar hal baru", "Pembaca cepat"], ans: 1 },
+                    { q: "Lengkapi kalimat: 'I am capable of ___ in a team.'", opts: ["work", "working", "worked"], ans: 1 }
+                ]
+            },
+            {
+                day: 24, week: 4,
+                title: "Debate Skills: Membangun Argumen Kuat",
+                target: "Menyusun argumen pro/kontra yang logis dalam sesi debat camp.",
+                vocab: [
+                    { en: "Strongly believe", read: "strong-li bi-liv", id: "Sangat meyakini", ex: "I strongly believe that technology helps education." },
+                    { en: "Evidence", read: "e-vi-dens", id: "Bukti / fakta pendukung", ex: "Let me show you clear evidence." },
+                    { en: "On the other hand", read: "on di a-der hend", id: "Di sisi lain", ex: "On the other hand, we must limit screen time." },
+                    { en: "Contradict", read: "kon-tra-dikt", id: "Bertentangan dengan", ex: "That fact contradicts your previous point." },
+                    { en: "Persuade", read: "per-sweid", id: "Meyakinkan", ex: "A good speaker knows how to persuade the audience." }
+                ],
+                grammar: {
+                    title: "Struktur Argumen AREL (Assertion, Reason, Evidence, Link)",
+                    formula: "Claim + Because + For example + Therefore",
+                    desc: "Rumus debat anak Kampung Inggris: Nyatakan poinmu, beri alasan, kasih contoh nyata, lalu simpulkan.",
+                    examples: [
+                        "I strongly believe AI helps learners because it gives instant feedback.",
+                        "For example, we can practice speaking anytime."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Coach Dimas", text: "Motion: AI will replace human teachers. What is your stance?" },
+                    { speaker: "Member", text: "I disagree. I strongly believe human teachers give emotional motivation." },
+                    { speaker: "Member", text: "On the other hand, AI is a great assistant for daily practice." },
+                    { speaker: "Coach Dimas", text: "Sharp and balanced argument! Well done!" }
+                ],
+                quiz: [
+                    { q: "Frasa transisi yang berarti 'Di sisi lain' adalah...", opts: ["In my opinion", "On the other hand", "First of all"], ans: 1 },
+                    { q: "Kata 'Evidence' dalam debat berarti...", opts: ["Bukti / fakta", "Opini kosong", "Pertanyaan"], ans: 0 },
+                    { q: "Tujuan dari 'Persuade' adalah...", opts: ["Membingungkan", "Meyakinkan pendengar", "Mengakhiri acara"], ans: 1 }
+                ]
+            },
+            {
+                day: 25, week: 4,
+                title: "Daily Idioms & Slang Native Speakers",
+                target: "Memahami ungkapan populer yang sering dipakai penutur asli (Native).",
+                vocab: [
+                    { en: "Piece of cake", read: "pis ov keik", id: "Sangat mudah / gampang banget", ex: "The speaking test was a piece of cake!" },
+                    { en: "Hit the books", read: "hit de buks", id: "Belajar dengan giat", ex: "I have to hit the books tonight for tomorrow's exam." },
+                    { en: "Once in a blue moon", read: "wans in e blu mun", id: "Jarang sekali terjadi", ex: "I eat fast food once in a blue moon." },
+                    { en: "Break a leg!", read: "breik e leg", id: "Semoga sukses! (Ucapan semangat)", ex: "You are up next on stage. Break a leg!" },
+                    { en: "Call it a day", read: "kol it e dei", id: "Menyudahi aktivitas hari ini", ex: "We have practiced for three hours. Let's call it a day." }
+                ],
+                grammar: {
+                    title: "Menggunakan Idiom Secara Natural",
+                    formula: "Ganti kata kerja biasa dengan Idiom yang sesuai konteks",
+                    desc: "Idiom tidak diterjemahkan kata per kata, melainkan sebagai satu kesatuan makna.",
+                    examples: [
+                        "Instead of 'study hard', say 'hit the books'.",
+                        "Instead of 'good luck before a show', say 'break a leg!'."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Sari", text: "Are you ready for tonight's speech rehearsal?" },
+                    { speaker: "Member", text: "Yes! I hit the books all afternoon." },
+                    { speaker: "Sari", text: "You will do great. Break a leg!" },
+                    { speaker: "Member", text: "Thanks! After this, let's call it a day and get some rest." }
+                ],
+                quiz: [
+                    { q: "Jika teman berkata 'Break a leg!' sebelum kamu tampil pidato, maksudnya adalah...", opts: ["Hati-hati jatuh", "Semoga sukses!", "Jangan tampil"], ans: 1 },
+                    { q: "Idiom 'Hit the books' berarti...", opts: ["Melempar buku", "Belajar dengan giat", "Membeli buku"], ans: 1 },
+                    { q: "'Once in a blue moon' menggambarkan sesuatu yang terjadi...", opts: ["Setiap hari", "Jarang sekali", "Setiap malam"], ans: 1 }
+                ]
+            },
+            {
+                day: 26, week: 4,
+                title: "Cultural Exchange: Mengenalkan Budaya Indonesia",
+                target: "Menceritakan kekayaan budaya, wisata, dan kuliner Indonesia kepada turis asing.",
+                vocab: [
+                    { en: "Heritage", read: "he-ri-tej", id: "Warisan budaya", ex: "Batik is a proud cultural heritage of Indonesia." },
+                    { en: "Hospitality", read: "hos-pi-ta-li-ti", id: "Keramahtamahan", ex: "Indonesians are famous for their warm hospitality." },
+                    { en: "Must-visit", read: "mast vi-zit", id: "Wajib dikunjungi", ex: "Mount Bromo is a must-visit destination." },
+                    { en: "Traditional dish", read: "tra-di-sye-nel dis", id: "Makanan tradisional", ex: "Rendang is a famous traditional dish from West Sumatra." },
+                    { en: "Diversity", read: "dai-ver-si-ti", id: "Keberagaman", ex: "Unity in diversity is our national motto." }
+                ],
+                grammar: {
+                    title: "Kalimat Pasif Dasar (Passive Voice untuk Budaya)",
+                    formula: "Subject + is/are + Verb 3 (+ by ...)",
+                    desc: "Gunakan kalimat pasif saat menjelaskan suatu produk budaya atau makanan terkenal.",
+                    examples: [
+                        "Batik is worn on formal occasions in Indonesia.",
+                        "Gado-gado is served with delicious peanut sauce."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Foreign Guest", text: "What traditional food should I try while I am in East Java?" },
+                    { speaker: "Member", text: "You must try Rawon and Nasi Pecel! They are full of rich spices." },
+                    { speaker: "Foreign Guest", text: "Sounds tasty! What makes Indonesia special to you?" },
+                    { speaker: "Member", text: "Our cultural diversity and warm hospitality!" }
+                ],
+                quiz: [
+                    { q: "Kata 'Hospitality' menggambarkan sifat orang Indonesia yang...", opts: ["Suka berbelanja", "Ramah tamah kepada tamu", "Suka olahraga"], ans: 1 },
+                    { q: "Lengkapi kalimat pasif: 'Rendang ___ made from beef and coconut milk.'", opts: ["is", "are", "do"], ans: 0 },
+                    { q: "Arti dari 'Heritage' adalah...", opts: ["Warisan budaya", "Pemandangan laut", "Transportasi"], ans: 0 }
+                ]
+            },
+            {
+                day: 27, week: 4,
+                title: "Handling Emergencies & Travelling (Bandara & Hotel)",
+                target: "Mengatasi situasi perjalanan internasional seperti check-in hotel atau bertanya di bandara.",
+                vocab: [
+                    { en: "Boarding pass", read: "bor-ding pas", id: "Tiket naik pesawat", ex: "Please show your passport and boarding pass." },
+                    { en: "Reservation", read: "re-zer-vei-syen", id: "Pemesanan (kamar/tiket)", ex: "I have a room reservation under the name Adi." },
+                    { en: "Luggage", read: "la-gej", id: "Bagasi / koper", ex: "Where can I claim my luggage?" },
+                    { en: "Delayed", read: "di-leid", id: "Tertunda jadwalnya", ex: "Our flight was delayed for one hour." },
+                    { en: "Currency exchange", read: "ka-ren-si iks-ceinj", id: "Penukaran mata uang", ex: "Is there a currency exchange near Gate 2?" }
+                ],
+                grammar: {
+                    title: "Bertanya Fasilitas & Bantuan Perjalanan",
+                    formula: "Excuse me, could you tell me where + [Tempat] + is?",
+                    desc: "Perhatikan posisi 'is' berada di akhir kalimat untuk pertanyaan tidak langsung yang sopan.",
+                    examples: [
+                        "Could you tell me where the boarding gate is?",
+                        "I would like to check in for my reservation."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Receptionist", text: "Good evening! Welcome to Grand Hotel. How may I help you?" },
+                    { speaker: "Member", text: "Good evening. I have a reservation for two nights under Adi." },
+                    { speaker: "Receptionist", text: "Let me check. Yes, here it is! May I see your ID card?" },
+                    { speaker: "Member", text: "Sure, here you go. What time is breakfast served?" }
+                ],
+                quiz: [
+                    { q: "Dokumen yang ditunjukkan sebelum masuk pesawat adalah...", opts: ["Boarding pass", "Menu book", "Receipt"], ans: 0 },
+                    { q: "Jika jadwal penerbangan tertunda, istilahnya adalah...", opts: ["On time", "Delayed", "Arrived"], ans: 1 },
+                    { q: "Kata 'Luggage' artinya...", opts: ["Tempat duduk", "Bagasi / koper", "Pramugari"], ans: 1 }
+                ]
+            },
+            {
+                day: 28, week: 4,
+                title: "Public Speaking: Teknik Membuka Pidato Memukau (Hook)",
+                target: "Membuat pembukaan pidato yang menarik perhatian audiens dalam 15 detik pertama.",
+                vocab: [
+                    { en: "Attention", read: "e-ten-syen", id: "Perhatian", ex: "Thank you for your kind attention." },
+                    { en: "Ladies and gentlemen", read: "lei-diz en jen-tel-men", id: "Hadirin sekalian", ex: "Good evening, ladies and gentlemen!" },
+                    { en: "Have you ever wondered", read: "hev yu e-ver wan-derd", id: "Pernahkah kalian bertanya-tanya", ex: "Have you ever wondered why people come to Pare?" },
+                    { en: "Eye contact", read: "ai kon-tekt", id: "Kontak mata", ex: "Maintain good eye contact with your audience." },
+                    { en: "Inspire", read: "in-spa-yer", id: "Menginspirasi", ex: "I hope my story can inspire all of you." }
+                ],
+                grammar: {
+                    title: "Rhetorical Question (Pertanyaan Retoris Pembuka)",
+                    formula: "Have you ever + Verb 3...? / Imagine if...",
+                    desc: "Awali pidato dengan pertanyaan retoris agar audiens langsung berpikir dan fokus padamu.",
+                    examples: [
+                        "Have you ever felt afraid of making mistakes when speaking English?",
+                        "Imagine how your life will change when you master a global language."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Coach Dimas", text: "Show me your best opening hook for tomorrow's graduation speech!" },
+                    { speaker: "Member", text: "Good evening, ladies and gentlemen! Have you ever wondered how 30 days can change your life?" },
+                    { speaker: "Coach Dimas", text: "Powerful! Great voice projection and eye contact!" },
+                    { speaker: "Member", text: "Thank you, Coach! I feel ready for the stage." }
+                ],
+                quiz: [
+                    { q: "Sapaan formal untuk membuka pidato di depan banyak orang adalah...", opts: ["Hey guys!", "Ladies and gentlemen!", "Yo everyone!"], ans: 1 },
+                    { q: "Teknik membuka pidato dengan pertanyaan untuk menarik perhatian disebut...", opts: ["Rhetorical question / Hook", "Conclusion", "Apology"], ans: 0 },
+                    { q: "Arti dari 'Eye contact' adalah...", opts: ["Menutup mata", "Kontak mata dengan pendengar", "Membaca teks"], ans: 1 }
+                ]
+            },
+            {
+                day: 29, week: 4,
+                title: "Speech Rehearsal: Gladi Bersih Pidato Kelulusan",
+                target: "Melatih intonasi, jeda (pausing), dan penekanan kata pada naskah pidato.",
+                vocab: [
+                    { en: "Overcome", read: "ou-ver-kam", id: "Mengatasi / menaklukkan", ex: "I finally overcame my fear of speaking." },
+                    { en: "Journey", read: "jer-ni", id: "Perjalanan", ex: "This 30-day journey has been amazing." },
+                    { en: "Grateful", read: "greit-ful", id: "Bersyukur / berterima kasih", ex: "I am deeply grateful to all my tutors." },
+                    { en: "Consistency", read: "kon-sis-ten-si", id: "Konsistensi", ex: "Consistency is the key to mastering English." },
+                    { en: "Milestone", read: "mail-stoun", id: "Tonggak pencapaian penting", ex: "Graduating from this camp is a big milestone." }
+                ],
+                grammar: {
+                    title: "Pengulangan untuk Penekanan (Rule of Three)",
+                    formula: "It takes [A], [B], and [C].",
+                    desc: "Otak manusia paling menyukai pola tiga hal berurutan dalam pidato.",
+                    examples: [
+                        "Success in Pare requires courage, consistency, and practice.",
+                        "We came as strangers, studied as teammates, and leave as family."
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Coach Dimas", text: "Remember to pause after strong sentences. Try your body paragraph now!" },
+                    { speaker: "Member", text: "We came here as strangers, studied as teammates, and today we leave as a family." },
+                    { speaker: "Coach Dimas", text: "Goosebumps! That delivery was smooth and emotional." },
+                    { speaker: "Member", text: "I am deeply grateful for your guidance, Coach!" }
+                ],
+                quiz: [
+                    { q: "Arti dari kata 'Overcome' adalah...", opts: ["Menyerah", "Mengatasi / menaklukkan", "Menghindari"], ans: 1 },
+                    { q: "Kata yang tepat untuk mengungkapkan rasa syukur kepada tutor adalah...", opts: ["Grateful", "Nervous", "Angry"], ans: 0 },
+                    { q: "'Milestone' berarti...", opts: ["Batu jalanan", "Tonggak pencapaian penting", "Jarak jauh"], ans: 1 }
+                ]
+            },
+            {
+                day: 30, week: 4,
+                title: "FINAL GRADUATION: Farewell Speech & Sertifikat Pare! 🎓",
+                target: "Menyampaikan pidato kelulusan 30 Hari dan merayakan kelancaran berbahasa Inggris!",
+                vocab: [
+                    { en: "Accomplish", read: "e-kom-plis", id: "Menyelesaikan dengan sukses", ex: "We have accomplished our 30-day challenge!" },
+                    { en: "Farewell", read: "fer-wel", id: "Perpisahan", ex: "This is not a goodbye, just a farewell until we meet again." },
+                    { en: "Keep in touch", read: "kip in tac", id: "Tetap berkomunikasi / menjaga kontak", ex: "Let's keep in touch wherever we go!" },
+                    { en: "Proud of", read: "praud ov", id: "Bangga terhadap", ex: "I am so proud of how far we have come." },
+                    { en: "Sky is the limit", read: "skai iz de li-mit", id: "Tidak ada batasan untuk bermimpi", ex: "Keep practicing, because the sky is the limit!" }
+                ],
+                grammar: {
+                    title: "Kombinasi Semua Tenses (Past, Present, Future)",
+                    formula: "Past (Perjuangan) + Present (Hasil Hari Ini) + Future (Langkah Berikutnya)",
+                    desc: "Selamat! Kamu kini mampu menggabungkan masa lalu, masa kini, dan masa depan dalam satu percakapan utuh.",
+                    examples: [
+                        "Thirty days ago, I started from zero. Today, I speak with confidence, and tomorrow I will conquer the world!"
+                    ]
+                },
+                dialogue: [
+                    { speaker: "Tutor Dika", text: "Congratulations! You made it to Day 30! Any final words for the camp?" },
+                    { speaker: "Member", text: "Thank you! I am so proud of what we accomplished here in Pare." },
+                    { speaker: "Member", text: "Let's keep in touch and keep speaking English every day!" },
+                    { speaker: "Tutor Dika", text: "Happy graduation! Remember, the sky is the limit!" }
+                ],
+                quiz: [
+                    { q: "Ungkapan untuk mengajak teman tetap saling menghubungi setelah lulus adalah...", opts: ["Keep in touch", "Call it a day", "Hit the books"], ans: 0 },
+                    { q: "Arti dari 'Accomplish' adalah...", opts: ["Memulai dari awal", "Menyelesaikan dengan sukses", "Menunda"], ans: 1 },
+                    { q: "Makna idiom 'The sky is the limit' adalah...", opts: ["Langit sangat tinggi", "Tidak ada batas untuk meraih kesuksesan", "Pesawat akan lepas landas"], ans: 1 }
+                ]
+            }
+        ];
+
+        // ============================================================
+        // 2. DATA PRONUNCIATION LAB & 6 TENSES INTI
+        // ============================================================
+        const PHONICS_DATA = [
+            {
+                symbol: "TH (/θ/ & /ð/)",
+                title: "Lidah Dijepit Gigi Depan",
+                tip: "Orang Indonesia sering membaca 'TH' menjadi 'T' atau 'D'. Keluarkan sedikit ujung lidah di antara gigi atas dan bawah, lalu tiupkan udara.",
+                words: [
+                    { word: "Think", read: "thingk (bukan ting)", meaning: "Berpikir" },
+                    { word: "Thank you", read: "thengk yu (bukan tengkyu)", meaning: "Terima kasih" },
+                    { word: "This / That", read: "dhis / dhet (getarkan lidah)", meaning: "Ini / Itu" }
+                ]
+            },
+            {
+                symbol: "V vs F (/v/ vs /f/)",
+                title: "Getaran Bibir Bawah",
+                tip: "Huruf 'F' cukup tiupkan udara lembut. Huruf 'V' wajib menggetarkan pita suara saat gigi atas menyentuh bibir bawah (seperti bunyi mesin).",
+                words: [
+                    { word: "Very", read: "ve-ri (bergetar, bukan feri)", meaning: "Sangat" },
+                    { word: "Vocabulary", read: "vo-ke-byu-le-ri", meaning: "Kosakata" },
+                    { word: "Five", read: "faiv (awal F, akhir V)", meaning: "Lima" }
+                ]
+            },
+            {
+                symbol: "Silent Letters",
+                title: "Huruf yang Tidak Dibaca",
+                tip: "Banyak kata bahasa Inggris memiliki huruf 'hantu' yang tertulis tetapi haram diucapkan.",
+                words: [
+                    { word: "Wednesday", read: "wenz-dei (huruf D hilang)", meaning: "Hari Rabu" },
+                    { word: "Know / Knife", read: "nou / naif (huruf K hilang)", meaning: "Tahu / Pisau" },
+                    { word: "Island", read: "ai-lend (huruf S hilang)", meaning: "Pulau" }
+                ]
+            },
+            {
+                symbol: "Akhiran -ED (Verb 2)",
+                title: "Cara Baca Kata Kerja Lampau",
+                tip: "Akhiran -ed tidak selalu dibaca 'ed'! Seringkali dibaca seperti huruf 'T' atau 'D' saja.",
+                words: [
+                    { word: "Worked", read: "werkt (dibaca T)", meaning: "Bekerja (lampau)" },
+                    { word: "Watched", read: "woc-t (dibaca T)", meaning: "Menonton (lampau)" },
+                    { word: "Played", read: "pleid (dibaca D)", meaning: "Bermain (lampau)" }
+                ]
+            },
+            {
+                symbol: "American R (/ɹ/)",
+                title: "Huruf R Lidah Melengkung",
+                tip: "Berbeda dengan 'R' bahasa Indonesia yang bergetar di langit-langit, 'R' bahasa Inggris lidahnya melengkung ke belakang tanpa menyentuh langit-langit.",
+                words: [
+                    { word: "Right", read: "rait (lidah melengkung)", meaning: "Benar / Kanan" },
+                    { word: "Roommate", read: "rum-meit", meaning: "Teman sekamar" },
+                    { word: "Pare", read: "pa-rei", meaning: "Kampung Inggris Pare" }
+                ]
+            },
+            {
+                symbol: "Linking Sounds",
+                title: "Menyambung Kata Seperti Native",
+                tip: "Penutur asli menyambung konsonan akhir dengan vokal kata berikutnya agar terdengar mengalir cepat.",
+                words: [
+                    { word: "Wake up", read: "wei-kap", meaning: "Bangun tidur" },
+                    { word: "Check it out", read: "ce-ki-taut", meaning: "Coba lihat ini" },
+                    { word: "Piece of cake", read: "pi-sov-keik", meaning: "Mudah sekali" }
+                ]
+            }
+        ];
+
+        const CORE_TENSES_DATA = [
+            { name: "1. Simple Present", badge: "Kebiasaan & Fakta", formula: "S + V1 (s/es) + O", ex: "We practice English every morning.", id: "Kami berlatih bahasa Inggris setiap pagi." },
+            { name: "2. Present Continuous", badge: "Sedang Terjadi", formula: "S + am/is/are + V-ing", ex: "I am learning new vocabulary right now.", id: "Saya sedang mempelajari kosakata baru sekarang." },
+            { name: "3. Simple Past", badge: "Cerita Masa Lalu", formula: "S + V2 + O", ex: "I arrived in Pare two weeks ago.", id: "Saya tiba di Pare dua minggu lalu." },
+            { name: "4. Simple Future", badge: "Rencana & Janji", formula: "S + will / going to + V1", ex: "I will speak fluently in 30 days.", id: "Saya akan berbicara lancar dalam 30 hari." },
+            { name: "5. Present Perfect", badge: "Pengalaman / Sudah", formula: "S + have/has + V3", ex: "I have memorized 150 words so far.", id: "Saya sudah menghafal 150 kata sejauh ini." },
+            { name: "6. Past Continuous", badge: "Sedang Terjadi di Masa Lalu", formula: "S + was/were + V-ing", ex: "We were chatting when the tutor came.", id: "Kami sedang mengobrol ketika tutor datang." }
+        ];
+
+        // ============================================================
+        // 3. STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
+        // ============================================================
+        const state = {
+            xp: 100,
+            streak: 1,
+            fine: 0,
+            selectedWeek: 1,
+            selectedDay: 1,
+            completedDays: [], // array berisi nomor hari yang sudah lulus kuis (misal [1, 2])
+            autoTTS: true,
+            ttsRate: 1.0,
+            currentScenario: 'mr_dika',
+            chatHistory: [],
+            tasks: [
+                { id: 't1', time: '04:45 WIB', title: 'Subuh Study & Morning Vocab', desc: 'Pelajari minimal 1 modul harian di Kurikulum 30 Hari.', xp: 30, completed: false, tab: 'curriculum' },
+                { id: 't2', time: '08:00 WIB', title: 'Main Class: Live English Area', desc: 'Lakukan percakapan suara/teks di English Area minimal 3 balasan.', xp: 40, completed: false, tab: 'english-area' },
+                { id: 't3', time: '16:00 WIB', title: 'Pronunciation & Shadowing', desc: 'Latih pelafalan lidah di Pronunciation Lab.', xp: 25, completed: false, tab: 'phonics' },
+                { id: 't4', time: '20:00 WIB', title: 'Night Camp: Lulus Quiz Harian', desc: 'Selesaikan 3 soal Mini Quiz pada modul hari ini.', xp: 35, completed: false, tab: 'curriculum' }
+            ]
+        };
+
+        const SCENARIOS = {
+            mr_dika: {
+                tutor: "Mr. Dika (Tutor Kelas Pagi)",
+                subtitle: "Topik: Kelas Pagi & Motivasi Belajar",
+                greeting: "Good morning! Welcome to Tulungrejo Camp! I am Mr. Dika, your speaking tutor. How are you feeling today, and what is your goal in Kampung Inggris?",
+                starters: [
+                    "Good morning Mr. Dika! I am feeling great today.",
+                    "My goal is to speak English fluently in 30 days!",
+                    "I am a bit nervous, but I am ready to practice."
+                ],
+                prompt: "You are Mr. Dika, an energetic, patient, and supportive English tutor at Kampung Inggris Pare, Kediri. Help the student build confidence from scratch."
+            },
+            mbak_sari: {
+                tutor: "Mbak Sari (Warung Nasi Pecel Pare)",
+                subtitle: "Topik: Jajan & Ngobrol Santai di Jalan Brawijaya",
+                greeting: "Hello! Welcome to my Nasi Pecel stall! Are you hungry after your morning class? What would you like to eat and drink today?",
+                starters: [
+                    "Hello Mbak Sari! I want one plate of Nasi Pecel, please.",
+                    "How much is one glass of iced sweet tea?",
+                    "The food here smells so delicious!"
+                ],
+                prompt: "You are Mbak Sari, a friendly food stall owner on Jalan Brawijaya, Kampung Inggris Pare, who practices English with students. Chat warmly about food, prices in rupiah, and daily camp life."
+            },
+            roommate: {
+                tutor: "Rio (Teman Sekamar di Camp)",
+                subtitle: "Topik: Obrolan Kamar & Aturan English Area",
+                greeting: "Hey roommate! How were your classes today? Remember, inside this room is a strict English Area zone—no Indonesian allowed!",
+                starters: [
+                    "My classes were awesome! I learned new idioms today.",
+                    "Let's practice our dialogue together before dinner.",
+                    "Where should we hang out tonight?"
+                ],
+                prompt: "You are Rio, a cheerful roommate at an English camp in Pare. Be friendly, casual, and remind the user to keep speaking English."
+            },
+            pak_budi: {
+                tutor: "Pak Budi (Rental Sepeda Ontel)",
+                subtitle: "Topik: Menyewa Sepeda Khas Anak Pare",
+                greeting: "Good afternoon! Looking for a bicycle to ride around Kampung Inggris? I have classic ontel bikes and city bikes. How many weeks do you need it?",
+                starters: [
+                    "I want to rent a classic ontel bike for four weeks.",
+                    "How much is the rental price per week?",
+                    "Does this bicycle have a basket in front?"
+                ],
+                prompt: "You are Pak Budi, a kind bicycle rental owner in Tulungrejo, Pare. Help the student rent a bike and give friendly tips about cycling in Pare."
+            },
+            speech_week4: {
+                tutor: "Coach Dimas (Penguji Speech Minggu ke-4)",
+                subtitle: "Topik: Simulasi Ujian Public Speaking & Kelulusan",
+                greeting: "Welcome to the Graduation Stage! Take a deep breath and stand tall. Tell me: How has this 30-day English journey changed your confidence?",
+                starters: [
+                    "At first I was afraid, but now I can express my ideas freely!",
+                    "Practicing every day in Pare taught me consistency.",
+                    "Thank you for guiding me from zero to hero!"
+                ],
+                prompt: "You are Coach Dimas, an inspiring Public Speaking coach at Kampung Inggris Pare evaluating a student's final graduation speech. Praise their fluency and ask thoughtful follow-up questions."
+            }
+        };
+
+        // ============================================================
+        // 4. INISIALISASI & LOCALSTORAGE + EXPORT/IMPORT JSON
+        // ============================================================
+        window.onload = function() {
+            loadState();
+            updateHeaderStats();
+            selectWeek(state.selectedWeek);
+            renderDayModule(state.selectedDay);
+            initChatScenario();
+            renderPhonicsLab();
+            renderSchedule();
+            renderDictionary();
+            renderCoreTenses();
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem('pare_30days_pro_v2');
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    state.xp = data.xp ?? 100;
+                    state.streak = data.streak ?? 1;
+                    state.fine = data.fine ?? 0;
+                    state.selectedWeek = data.selectedWeek ?? 1;
+                    state.selectedDay = data.selectedDay ?? 1;
+                    state.completedDays = Array.isArray(data.completedDays) ? data.completedDays : [];
+                    if (Array.isArray(data.tasks)) state.tasks = data.tasks;
+                }
+            } catch (e) {
+                console.warn("Gagal membaca localStorage:", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('pare_30days_pro_v2', JSON.stringify({
+                    xp: state.xp,
+                    streak: state.streak,
+                    fine: state.fine,
+                    selectedWeek: state.selectedWeek,
+                    selectedDay: state.selectedDay,
+                    completedDays: state.completedDays,
+                    tasks: state.tasks
+                }));
+            } catch (e) {
+                console.warn("Gagal menyimpan localStorage:", e);
+            }
+        }
+
+        function exportProgressJSON() {
+            const dataStr = JSON.stringify({
+                app: "Kampung Inggris Pare 30 Hari",
+                exportedAt: new Date().toISOString(),
+                xp: state.xp,
+                streak: state.streak,
+                fine: state.fine,
+                completedDays: state.completedDays,
+                tasks: state.tasks
+            }, null, 2);
+
+            const blob = new Blob([dataStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `progres-pare-30hari-${new Date().toISOString().slice(0,10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("File backup JSON berhasil diunduh!", "success");
+        }
+
+        function importProgressJSON(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (typeof imported.xp === 'number' && Array.isArray(imported.completedDays)) {
+                        state.xp = imported.xp;
+                        state.streak = imported.streak || 1;
+                        state.fine = imported.fine || 0;
+                        state.completedDays = imported.completedDays;
+                        if (Array.isArray(imported.tasks)) state.tasks = imported.tasks;
+
+                        saveState();
+                        updateHeaderStats();
+                        selectWeek(state.selectedWeek);
+                        renderDayModule(state.selectedDay);
+                        renderSchedule();
+                        showToast("Progres belajar berhasil dipulihkan dari JSON!", "success");
+                    } else {
+                        showToast("Format file JSON tidak valid.", "danger");
+                    }
+                } catch (err) {
+                    showToast("Gagal membaca file backup JSON.", "danger");
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = "";
+        }
+
+        function updateHeaderStats() {
+            document.getElementById('stat-days').textContent = `${state.completedDays.length}/30`;
+            document.getElementById('stat-streak').textContent = state.streak;
+            document.getElementById('stat-xp').textContent = state.xp;
+            const fineFormatted = `Rp ${state.fine.toLocaleString('id-ID')}`;
+            document.getElementById('stat-fine').textContent = fineFormatted;
+            const campFineEl = document.getElementById('camp-fine-display');
+            if (campFineEl) campFineEl.textContent = fineFormatted;
+            saveState();
+        }
+
+        function addXP(points, reason) {
+            state.xp += points;
+            updateHeaderStats();
+            if (reason) showToast(`+${points} XP! ${reason}`, "success");
+        }
+
+        function addFine(amount, reason) {
+            state.fine += amount;
+            updateHeaderStats();
+            showToast(`DENDA Rp ${amount.toLocaleString('id-ID')}! ${reason}`, "danger");
+        }
+
+        function payFineWithXP() {
+            if (state.fine === 0) {
+                showToast("Kamu tidak punya tunggakan denda. Mantap!", "success");
+                return;
+            }
+            if (state.xp < 50) {
+                showToast("XP kamu belum cukup (butuh minimal 50 XP).", "warning");
+                return;
+            }
+            state.xp -= 50;
+            state.fine = 0;
+            updateHeaderStats();
+            showToast("Semua denda berhasil ditebus dengan 50 XP!", "success");
+        }
+
+        // ============================================================
+        // 5. NAVIGASI TAB & NOTIFIKASI TOAST
+        // ============================================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('border-amber-400', 'text-amber-300', 'font-bold');
+                btn.classList.add('border-transparent', 'text-emerald-100', 'font-semibold');
+            });
+
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'text-emerald-100', 'font-semibold');
+                activeBtn.classList.add('border-amber-400', 'text-amber-300', 'font-bold');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-800 text-white border-emerald-600',
+                warning: 'bg-amber-400 text-emerald-950 border-amber-500',
+                danger: 'bg-red-600 text-white border-red-700'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                warning: 'fa-triangle-exclamation',
+                danger: 'fa-gavel'
+            };
+
+            toast.className = `${styles[type] || styles.success} border px-4 py-3 rounded-2xl shadow-lg flex items-center gap-3 text-xs sm:text-sm font-bold pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base shrink-0"></i><span class="flex-1">${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3600);
+        }
+
+        // ============================================================
+        // 6. TEXT-TO-SPEECH (TTS) DENGAN PILIHAN KECEPATAN
+        // ============================================================
+        function speakEnglish(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast("Browser kamu tidak mendukung fitur suara (Text-to-Speech).", "warning");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = state.ttsRate;
+
+            // Pilih suara bahasa Inggris terbaik yang tersedia
+            const voices = window.speechSynthesis.getVoices();
+            const enVoice = voices.find(v => v.lang.includes('en-US') && v.name.includes('Google')) || voices.find(v => v.lang.includes('en'));
+            if (enVoice) utter.voice = enVoice;
+
+            window.speechSynthesis.speak(utter);
+        }
+
+        function toggleTTSSpeed() {
+            state.ttsRate = state.ttsRate === 1.0 ? 0.75 : 1.0;
+            const btn = document.getElementById('btn-tts-speed');
+            btn.innerHTML = `<i class="fa-solid fa-gauge-high text-emerald-700"></i> Kecepatan: ${state.ttsRate === 1.0 ? '1.0x' : '0.75x (Pelan)'}`;
+            showToast(`Kecepatan suara diatur ke ${state.ttsRate === 1.0 ? 'Normal (1.0x)' : 'Pelan (0.75x)'}`, "success");
+        }
+
+        function toggleAutoTTS() {
+            state.autoTTS = !state.autoTTS;
+            const btn = document.getElementById('btn-auto-tts');
+            btn.innerHTML = state.autoTTS
+                ? `<i class="fa-solid fa-volume-high text-amber-300"></i><span class="hidden sm:inline">Auto-Suara: ON</span>`
+                : `<i class="fa-solid fa-volume-xmark text-gray-300"></i><span class="hidden sm:inline">Auto-Suara: OFF</span>`;
+        }
+
+        // ============================================================
+        // 7. PERBAIKAN TOTAL LIVE MIC (SPEECH RECOGNITION) + FALLBACK
+        // ============================================================
+        let activeRecognition = null;
+        let isMicListening = false;
+        let micTargetMode = 'chat'; // 'chat' | 'shadowing' | 'phonics'
+        let micTargetExpectedText = '';
+        let micTimerInterval = null;
+        let micSeconds = 0;
+
+        function toggleSpeechRecognition(mode = 'chat', expectedText = '') {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (!SpeechRecognition) {
+                showMicErrorPanel(
+                    "Browser Tidak Mendukung Mikrofon Langsung",
+                    "Browser atau mode tampilan ini belum mendukung Web Speech Recognition. Gunakan Google Chrome / Microsoft Edge versi terbaru, atau pakai tombol Simulator Suara di bawah ini agar tetap bisa berlatih!",
+                    mode,
+                    expectedText
+                );
+                return;
+            }
+
+            // Jika sedang merekam, hentikan
+            if (isMicListening && activeRecognition) {
+                activeRecognition.stop();
+                return;
+            }
+
+            micTargetMode = mode;
+            micTargetExpectedText = expectedText;
+
+            try {
+                activeRecognition = new SpeechRecognition();
+                activeRecognition.lang = 'en-US';
+                activeRecognition.interimResults = true;
+                activeRecognition.continuous = false;
+                activeRecognition.maxAlternatives = 1;
+
+                let finalTranscript = '';
+
+                activeRecognition.onstart = () => {
+                    isMicListening = true;
+                    micSeconds = 0;
+                    updateMicButtonsUI(true);
+                    showMicLiveWavePanel("Mendengarkan suara Inggris kamu... Silakan bicara sekarang!");
+
+                    micTimerInterval = setInterval(() => {
+                        micSeconds++;
+                        const timerEl = document.getElementById('mic-live-timer');
+                        if (timerEl) timerEl.textContent = `${micSeconds} dtk`;
+                    }, 1000);
+                };
+
+                activeRecognition.onresult = (event) => {
+                    let interimTranscript = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const transcript = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) {
+                            finalTranscript += transcript;
+                        } else {
+                            interimTranscript += transcript;
+                        }
+                    }
+
+                    const liveText = finalTranscript || interimTranscript;
+                    const interimBox = document.getElementById('mic-interim-text');
+                    if (interimBox && liveText) {
+                        interimBox.textContent = `"${liveText}"`;
+                    }
+
+                    if (micTargetMode === 'chat' && liveText) {
+                        document.getElementById('chat-input').value = liveText;
+                    }
+                };
+
+                activeRecognition.onerror = (event) => {
+                    stopMicCleanup();
+                    let title = "Mikrofon Tidak Dapat Diakses";
+                    let detail = "Terjadi kendala saat menangkap suara.";
+
+                    if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                        title = "Izin Mikrofon Diblokir / Dibatasi iFrame";
+                        detail = "Browser memblokir akses mikrofon (sering terjadi jika aplikasi dibuka di dalam preview/iframe terbatas atau izin mic belum diizinkan). Klik ikon gembok di bilah alamat untuk mengizinkan mikrofon, atau gunakan tombol Simulator Suara di bawah!";
+                    } else if (event.error === 'no-speech') {
+                        title = "Suara Tidak Terdeteksi";
+                        detail = "Pastikan mikrofon aktif dan bicaralah lebih dekat dengan suara lantang dalam bahasa Inggris.";
+                    } else if (event.error === 'network') {
+                        title = "Koneksi Internet Diperlukan";
+                        detail = "Fitur pengenalan suara membutuhkan koneksi internet stabil.";
+                    }
+
+                    showMicErrorPanel(title, detail, micTargetMode, micTargetExpectedText);
+                };
+
+                activeRecognition.onend = () => {
+                    const captured = finalTranscript.trim() || (document.getElementById('mic-interim-text')?.textContent?.replace(/^"|"$/g, '') || '');
+                    stopMicCleanup();
+
+                    if (captured && captured !== '...') {
+                        if (micTargetMode === 'chat') {
+                            document.getElementById('chat-input').value = captured;
+                            hideMicBanner();
+                            sendChatMessage();
+                        } else if (micTargetMode === 'shadowing' || micTargetMode === 'phonics') {
+                            evaluateSpokenAccuracy(captured, micTargetExpectedText);
+                        }
+                    }
+                };
+
+                activeRecognition.start();
+            } catch (err) {
+                stopMicCleanup();
+                showMicErrorPanel(
+                    "Gagal Mengaktifkan Mikrofon",
+                    "Lingkungan browser saat ini membatasi akses audio langsung. Gunakan Simulator Suara di bawah untuk tetap berlatih!",
+                    mode,
+                    expectedText
+                );
+            }
+        }
+
+        function stopMicCleanup() {
+            isMicListening = false;
+            clearInterval(micTimerInterval);
+            updateMicButtonsUI(false);
+        }
+
+        function updateMicButtonsUI(recording) {
+            const chatMicBtn = document.getElementById('btn-mic');
+            const chatMicLabel = document.getElementById('btn-mic-label');
+            if (chatMicBtn && chatMicLabel) {
+                if (recording && micTargetMode === 'chat') {
+                    chatMicBtn.classList.remove('bg-amber-400', 'hover:bg-amber-500', 'text-emerald-950');
+                    chatMicBtn.classList.add('bg-red-600', 'text-white', 'pulse-mic');
+                    chatMicLabel.textContent = 'Stop';
+                } else {
+                    chatMicBtn.classList.remove('bg-red-600', 'text-white', 'pulse-mic');
+                    chatMicBtn.classList.add('bg-amber-400', 'hover:bg-amber-500', 'text-emerald-950');
+                    chatMicLabel.textContent = 'Bicara';
+                }
+            }
+        }
+
+        function showMicLiveWavePanel(statusTitle) {
+            const banner = document.getElementById('mic-status-banner');
+            if (!banner) return;
+            banner.className = "rounded-2xl p-3.5 border border-red-300 bg-red-50 text-red-950 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+            banner.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1 px-2 py-1 bg-white rounded-lg border border-red-200">
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                    </div>
+                    <div>
+                        <p class="font-bold text-red-800">${statusTitle} <span id="mic-live-timer" class="ml-1 font-mono bg-red-200 text-red-900 px-1.5 py-0.5 rounded text-[11px]">0 dtk</span></p>
+                        <p id="mic-interim-text" class="text-xs italic text-gray-700 mt-0.5">...</p>
+                    </div>
+                </div>
+                <button onclick="if(activeRecognition) activeRecognition.stop();" class="px-3 py-1.5 bg-red-600 text-white font-bold rounded-xl text-xs self-start sm:self-center">
+                    Selesai Bicara
+                </button>
+            `;
+            banner.classList.remove('hidden');
+        }
+
+        function showMicErrorPanel(title, detail, mode, expectedText) {
+            // Tampilkan toast + panel solusi di tab aktif
+            showToast(title, "warning");
+
+            const banner = document.getElementById('mic-status-banner');
+            if (banner && !document.getElementById('tab-english-area').classList.contains('hidden')) {
+                const sc = SCENARIOS[state.currentScenario];
+                const samplePhrase = sc.starters[0];
+                banner.className = "rounded-2xl p-4 border border-amber-300 bg-amber-50 text-amber-950 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                banner.innerHTML = `
+                    <div class="space-y-1">
+                        <p class="font-extrabold text-amber-900"><i class="fa-solid fa-circle-info mr-1"></i> ${escapeHtml(title)}</p>
+                        <p class="text-xs text-amber-800">${escapeHtml(detail)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="simulateVoiceInput('${samplePhrase.replace(/'/g, "\\'")}')" class="px-3 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs whitespace-nowrap">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Simulator Suara
+                        </button>
+                        <button onclick="hideMicBanner()" class="px-2.5 py-2 bg-amber-200 text-amber-950 font-bold rounded-xl text-xs">Tutup</button>
+                    </div>
+                `;
+                banner.classList.remove('hidden');
+            } else if (expectedText) {
+                // Jika dari Shadowing / Phonics Lab, berikan simulasi evaluasi bacaan
+                showToast(`Tips: Dengarkan audio contoh lalu ulangi ucapannya dengan lantang!`, "warning");
+            }
+        }
+
+        function hideMicBanner() {
+            const banner = document.getElementById('mic-status-banner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        function simulateVoiceInput(sampleText) {
+            hideMicBanner();
+            speakEnglish(sampleText);
+            document.getElementById('chat-input').value = sampleText;
+            sendChatMessage();
+        }
+
+        function evaluateSpokenAccuracy(spoken, expected) {
+            const clean = str => str.toLowerCase().replace(/[^\w\s]/g, '').trim();
+            const sWords = clean(spoken).split(/\s+/);
+            const eWords = clean(expected).split(/\s+/);
+
+            let matches = 0;
+            eWords.forEach(w => {
+                if (sWords.includes(w)) matches++;
+            });
+
+            const score = Math.round((matches / Math.max(1, eWords.length)) * 100);
+            if (score >= 60) {
+                addXP(10, `Pengucapan tepat (${score}%): "${spoken}"`);
+            } else {
+                showToast(`Terdeteksi: "${spoken}" (Akurasi ${score}%). Coba dengarkan audio contoh dan ulangi!`, "warning");
+            }
+        }
+
+        // ============================================================
+        // 8. RENDER KURIKULUM 30 HARI (PEKAN 1-4 & MODUL HARIAN)
+        // ============================================================
+        const WEEK_TITLES = {
+            1: "Pekan 1: Survival English, Pronunciation & Perkenalan dari Nol",
+            2: "Pekan 2: Daily Routine, Aktivitas Sehari-hari & Tenses Inti",
+            3: "Pekan 3: Menyampaikan Pendapat, Diskusi & Storytelling",
+            4: "Pekan 4: Debat, Interview, Idiom & Pidato Kelulusan Pare"
+        };
+
+        function selectWeek(weekNum) {
+            state.selectedWeek = weekNum;
+
+            // Update tombol pekan
+            for (let w = 1; w <= 4; w++) {
+                const btn = document.getElementById(`week-btn-${w}`);
+                if (!btn) continue;
+                if (w === weekNum) {
+                    btn.className = "week-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white shadow-sm transition";
+                } else {
+                    btn.className = "week-btn px-3 py-2 rounded-xl text-xs font-bold bg-white border border-amber-200 text-gray-700 hover:bg-amber-100 transition";
+                }
+            }
+
+            const weekDays = CURRICULUM_30_DAYS.filter(d => d.week === weekNum);
+            const completedInWeek = weekDays.filter(d => state.completedDays.includes(d.day)).length;
+
+            document.getElementById('week-title-label').textContent = WEEK_TITLES[weekNum];
+            document.getElementById('week-progress-label').textContent = `${completedInWeek} / ${weekDays.length} Hari Lulus`;
+
+            const grid = document.getElementById('days-selector-grid');
+            grid.innerHTML = '';
+
+            weekDays.forEach(item => {
+                const isDone = state.completedDays.includes(item.day);
+                const isSelected = state.selectedDay === item.day;
+
+                const card = document.createElement('button');
+                card.onclick = () => {
+                    state.selectedDay = item.day;
+                    selectWeek(weekNum);
+                    renderDayModule(item.day);
+                };
+
+                card.className = `p-3 rounded-2xl border text-left transition flex flex-col justify-between gap-1.5 ${
+                    isSelected
+                        ? 'bg-emerald-800 text-white border-emerald-900 shadow-md ring-2 ring-amber-400'
+                        : isDone
+                            ? 'bg-emerald-50 text-emerald-950 border-emerald-300 hover:bg-emerald-100'
+                            : 'bg-white text-gray-800 border-gray-200 hover:border-amber-400'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between w-full">
+                        <span class="text-[11px] font-extrabold uppercase ${isSelected ? 'text-amber-300' : 'text-emerald-700'}">Hari ${item.day}</span>
+                        ${isDone
+                            ? `<i class="fa-solid fa-circle-check ${isSelected ? 'text-amber-300' : 'text-emerald-600'} text-xs"></i>`
+                            : `<i class="fa-regular fa-circle text-gray-300 text-xs"></i>`
+                        }
+                    </div>
+                    <p class="text-xs font-bold line-clamp-2 leading-snug">${escapeHtml(item.title)}</p>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Jika hari terpilih bukan di pekan ini, otomatis pilih hari pertama pekan ini
+            if (!weekDays.some(d => d.day === state.selectedDay)) {
+                state.selectedDay = weekDays[0].day;
+                selectWeek(weekNum);
+                renderDayModule(state.selectedDay);
+            }
+            saveState();
+        }
+
+        function renderDayModule(dayNum) {
+            const mod = CURRICULUM_30_DAYS.find(d => d.day === dayNum);
+            if (!mod) return;
+
+            const isCompleted = state.completedDays.includes(mod.day);
+            const container = document.getElementById('day-module-container');
+
+            container.innerHTML = `
+                <!-- Header Modul Harian -->
+                <div class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-amber-400 text-emerald-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full">HARI ${mod.day} DARI 30</span>
+                            <span class="text-xs text-emerald-200 font-semibold">Pekan ${mod.week}</span>
+                            ${isCompleted ? '<span class="bg-green-400/20 border border-green-300/40 text-green-200 text-xs font-bold px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-check mr-1"></i>LULUS</span>' : ''}
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl">${escapeHtml(mod.title)}</h3>
+                        <p class="text-xs sm:text-sm text-emerald-100"><i class="fa-solid fa-bullseye text-amber-300 mr-1.5"></i>Target: ${escapeHtml(mod.target)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        ${mod.day > 1 ? `<button onclick="navigateDay(${mod.day - 1})" class="px-3 py-2 rounded-xl bg-emerald-950/60 hover:bg-emerald-950 text-xs font-bold"><i class="fa-solid fa-arrow-left mr-1"></i> Hari ${mod.day - 1}</button>` : ''}
+                        ${mod.day < 30 ? `<button onclick="navigateDay(${mod.day + 1})" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-emerald-950 text-xs font-extrabold">Hari ${mod.day + 1} <i class="fa-solid fa-arrow-right ml-1"></i></button>` : ''}
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-8">
+                    <!-- BAGIAN A: MORNING VOCAB & CARA BACA -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-display font-extrabold text-base sm:text-lg text-gray-900 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-black">1</span>
+                                Morning Vocab & Ungkapan Wajib
+                            </h4>
+                            <span class="text-xs text-gray-500">Klik ikon speaker untuk dengar logat</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                            ${mod.vocab.map(v => `
+                                <div class="bg-cream-50 border border-cream-200 rounded-2xl p-4 flex flex-col justify-between gap-2 hover:border-amber-400 transition">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div>
+                                            <p class="font-display font-extrabold text-base text-emerald-950">${escapeHtml(v.en)}</p>
+                                            <p class="text-xs font-mono text-amber-700 font-semibold">Cara baca: /${escapeHtml(v.read)}/</p>
+                                        </div>
+                                        <button onclick="speakEnglish('${v.en.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-xl bg-amber-400 hover:bg-amber-500 text-emerald-950 flex items-center justify-center shrink-0 shadow-sm" title="Dengarkan kata">
+                                            <i class="fa-solid fa-volume-high text-xs"></i>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs font-bold text-emerald-800">${escapeHtml(v.id)}</p>
+                                    <div class="bg-white border border-gray-200 rounded-xl p-2.5 text-xs text-gray-700 flex items-start justify-between gap-2">
+                                        <span class="italic">"${escapeHtml(v.ex)}"</span>
+                                        <button onclick="speakEnglish('${v.ex.replace(/'/g, "\\'")}')" class="text-emerald-700 hover:text-emerald-950 shrink-0 mt-0.5" title="Dengarkan kalimat">
+                                            <i class="fa-solid fa-play"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN B: POLA KALIMAT PRAKTIS (GRAMMAR) -->
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-3">
+                        <h4 class="font-display font-extrabold text-base sm:text-lg text-emerald-950 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-xs font-black">2</span>
+                            Pola Kalimat Praktis: ${escapeHtml(mod.grammar.title)}
+                        </h4>
+                        <div class="bg-emerald-950 text-amber-300 font-mono text-xs sm:text-sm px-4 py-3 rounded-xl shadow-inner">
+                            Rumus: ${escapeHtml(mod.grammar.formula)}
+                        </div>
+                        <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">${escapeHtml(mod.grammar.desc)}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                            ${mod.grammar.examples.map(ex => `
+                                <div class="bg-white border border-emerald-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                                    <span class="text-xs sm:text-sm font-bold text-gray-800">"${escapeHtml(ex)}"</span>
+                                    <button onclick="speakEnglish('${ex.replace(/'/g, "\\'")}')" class="text-emerald-700 hover:text-emerald-900 shrink-0">
+                                        <i class="fa-solid fa-volume-high"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN C: SHADOWING DIALOGUE SCRIPT (DENGAR & TES MIC) -->
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <h4 class="font-display font-extrabold text-base sm:text-lg text-gray-900 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-black">3</span>
+                                Daily Shadowing Script (Tirukan Ucapan Tutor!)
+                            </h4>
+                            <span class="text-xs text-gray-500">Klik <strong>Tes Ucap</strong> untuk menguji pelafalanmu lewat mic</span>
+                        </div>
+                        <div class="space-y-2.5 bg-cream-100 border border-cream-200 rounded-2xl p-4">
+                            ${mod.dialogue.map(line => `
+                                <div class="bg-white border border-gray-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div>
+                                        <span class="text-[11px] font-extrabold uppercase text-emerald-700">${escapeHtml(line.speaker)}:</span>
+                                        <p class="text-xs sm:text-sm font-bold text-gray-900 mt-0.5">"${escapeHtml(line.text)}"</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <button onclick="speakEnglish('${line.text.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold flex items-center gap-1.5 transition">
+                                            <i class="fa-solid fa-volume-high"></i> Dengar
+                                        </button>
+                                        <button onclick="toggleSpeechRecognition('shadowing', '${line.text.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-emerald-950 text-xs font-extrabold flex items-center gap-1.5 transition">
+                                            <i class="fa-solid fa-microphone"></i> Tes Ucap
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN D: MINI QUIZ KELULUSAN HARI INI -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-display font-extrabold text-base sm:text-lg text-amber-950 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs font-black">4</span>
+                                Ujian Kelulusan Hari ${mod.day} (3 Soal)
+                            </h4>
+                            <span class="text-xs font-extrabold bg-emerald-800 text-amber-300 px-3 py-1 rounded-full">Hadiah: +50 XP</span>
+                        </div>
+
+                        <div id="day-quiz-form" class="space-y-4">
+                            ${mod.quiz.map((qItem, qIdx) => `
+                                <div class="bg-white border border-amber-200 rounded-xl p-4 space-y-2.5">
+                                    <p class="text-xs sm:text-sm font-bold text-gray-900">${qIdx + 1}. ${escapeHtml(qItem.q)}</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        ${qItem.opts.map((opt, optIdx) => `
+                                            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-gray-200 hover:border-emerald-600 cursor-pointer text-xs sm:text-sm font-semibold text-gray-800 bg-cream-50">
+                                                <input type="radio" name="day-${mod.day}-q-${qIdx}" value="${optIdx}" class="accent-emerald-700">
+                                                <span>${escapeHtml(opt)}</span>
+                                            </label>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                            <p class="text-xs text-amber-900">Jawab semua 3 soal dengan benar untuk menandai <strong>Hari ${mod.day} Lulus</strong>!</p>
+                            <button onclick="submitDayQuiz(${mod.day})" class="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-award"></i> Kumpulkan Jawaban & Luluskan Hari ${mod.day}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function navigateDay(targetDay) {
+            const targetMod = CURRICULUM_30_DAYS.find(d => d.day === targetDay);
+            if (!targetMod) return;
+            state.selectedDay = targetDay;
+            state.selectedWeek = targetMod.week;
+            selectWeek(targetMod.week);
+            renderDayModule(targetDay);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function submitDayQuiz(dayNum) {
+            const mod = CURRICULUM_30_DAYS.find(d => d.day === dayNum);
+            if (!mod) return;
+
+            let correctCount = 0;
+            for (let i = 0; i < mod.quiz.length; i++) {
+                const selected = document.querySelector(`input[name="day-${dayNum}-q-${i}"]:checked`);
+                if (!selected) {
+                    showToast(`Silakan pilih jawaban untuk soal nomor ${i + 1} terlebih dahulu!`, "warning");
+                    return;
+                }
+                if (parseInt(selected.value, 10) === mod.quiz[i].ans) {
+                    correctCount++;
+                }
+            }
+
+            if (correctCount === mod.quiz.length) {
+                if (!state.completedDays.includes(dayNum)) {
+                    state.completedDays.push(dayNum);
+                    addXP(50, `Selamat! Kamu LULUS Hari ${dayNum}!`);
+                    // Otomatis centang tugas harian Subuh Study & Night Camp jika belum
+                    if (!state.tasks[0].completed) toggleTask('t1');
+                    if (!state.tasks[3].completed) toggleTask('t4');
+                } else {
+                    showToast(`Mantap! Semua 3 jawaban benar (Hari ${dayNum} sudah lulus sebelumnya).`, "success");
+                }
+                selectWeek(mod.week);
+                renderDayModule(dayNum);
+            } else {
+                showToast(`Skor kamu ${correctCount} dari ${mod.quiz.length} benar. Periksa kembali jawabanmu dan coba lagi!`, "danger");
+            }
+        }
+
+        // ============================================================
+        // 9. ENGLISH AREA (GEMINI AI ROLEPLAY + DENDA BAHASA INDO)
+        // ============================================================
+        function initChatScenario() {
+            const sc = SCENARIOS[state.currentScenario];
+            document.getElementById('tutor-name').textContent = sc.tutor;
+            document.getElementById('scenario-subtitle').textContent = sc.subtitle;
+
+            state.chatHistory = [];
+            const chatBox = document.getElementById('chat-messages');
+            chatBox.innerHTML = '';
+
+            // Starter Prompts + Tombol Simulator Suara
+            const starterContainer = document.getElementById('starter-prompts');
+            starterContainer.innerHTML = `<span class="text-[11px] font-bold text-gray-500 shrink-0">Ide Ngomong:</span>`;
+            sc.starters.forEach(text => {
+                const btn = document.createElement('button');
+                btn.className = 'text-xs bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full whitespace-nowrap font-semibold transition shrink-0';
+                btn.textContent = text;
+                btn.onclick = () => {
+                    document.getElementById('chat-input').value = text;
+                    sendChatMessage();
+                };
+                starterContainer.appendChild(btn);
+            });
+
+            appendAIMessage({
+                reply: sc.greeting,
+                grammarCorrection: "",
+                naturalSuggestion: "",
+                indonesianWordsDetected: [],
+                fineAmount: 0
+            }, false);
+        }
+
+        function changeScenario() {
+            state.currentScenario = document.getElementById('scenario-select').value;
+            hideMicBanner();
+            initChatScenario();
+        }
+
+        function resetChat() {
+            hideMicBanner();
+            initChatScenario();
+            showToast("Percakapan English Area dimulai ulang!", "success");
+        }
+
+        function appendUserMessage(text) {
+            const chatBox = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'flex justify-end';
+            div.innerHTML = `
+                <div class="max-w-[82%] sm:max-w-[70%] bg-emerald-700 text-white rounded-2xl rounded-tr-sm px-4 py-3 shadow-sm">
+                    <p class="text-xs sm:text-sm leading-relaxed">${escapeHtml(text)}</p>
+                </div>
+            `;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function appendAIMessage(data, autoSpeak = true) {
+            const chatBox = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex flex-col items-start space-y-1.5 max-w-[90%] sm:max-w-[76%]';
+
+            let fineHTML = '';
+            if (data.indonesianWordsDetected && data.indonesianWordsDetected.length > 0) {
+                const fine = data.fineAmount || (data.indonesianWordsDetected.length * 2000);
+                fineHTML = `
+                    <div class="bg-red-50 border border-red-200 text-red-900 rounded-xl p-2.5 text-xs flex items-start gap-2 w-full">
+                        <i class="fa-solid fa-gavel text-red-600 mt-0.5"></i>
+                        <div>
+                            <strong class="font-extrabold">PRITTT! DENDA ENGLISH AREA!</strong>
+                            <p>Kata Bahasa Indonesia terdeteksi: <span class="font-mono font-bold underline">${escapeHtml(data.indonesianWordsDetected.join(', '))}</span>. Denda kas camp: <strong>Rp ${fine.toLocaleString('id-ID')}</strong>!</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            let feedbackHTML = '';
+            if ((data.grammarCorrection && data.grammarCorrection.trim() !== '') || (data.naturalSuggestion && data.naturalSuggestion.trim() !== '')) {
+                feedbackHTML = `
+                    <div class="bg-amber-50 border border-amber-200 text-amber-950 rounded-xl p-2.5 text-xs space-y-1 w-full">
+                        ${data.grammarCorrection ? `<p><i class="fa-solid fa-wand-magic-sparkles text-amber-600 mr-1"></i><strong>Koreksi Tutor:</strong> ${escapeHtml(data.grammarCorrection)}</p>` : ''}
+                        ${data.naturalSuggestion ? `<p><i class="fa-solid fa-comment-dots text-emerald-700 mr-1"></i><strong>Versi Lebih Natural (Native):</strong> <em>"${escapeHtml(data.naturalSuggestion)}"</em></p>` : ''}
+                    </div>
+                `;
+            }
+
+            const safeTTS = data.reply.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+
+            wrapper.innerHTML = `
+                <div class="bg-white border border-gray-200 text-gray-800 rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm space-y-2 w-full">
+                    <p class="text-xs sm:text-sm leading-relaxed">${escapeHtml(data.reply)}</p>
+                    <div class="flex items-center justify-end pt-1 border-t border-gray-100">
+                        <button onclick="speakEnglish('${safeTTS}')" class="text-[11px] font-bold text-emerald-700 hover:text-emerald-950 flex items-center gap-1">
+                            <i class="fa-solid fa-volume-high"></i> Putar Suara Tutor
+                        </button>
+                    </div>
+                </div>
+                ${fineHTML}
+                ${feedbackHTML}
+            `;
+
+            chatBox.appendChild(wrapper);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            if (autoSpeak && state.autoTTS) {
+                speakEnglish(data.reply);
+            }
+        }
+
+        function appendTypingIndicator() {
+            const chatBox = document.getElementById('chat-messages');
+            const id = 'typing-' + Date.now();
+            const div = document.createElement('div');
+            div.id = id;
+            div.className = 'flex items-center gap-2 text-xs text-gray-600 bg-white border border-gray-200 px-3.5 py-2.5 rounded-2xl w-fit shadow-sm';
+            div.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin text-emerald-600"></i> <span>Tutor sedang merespons...</span>`;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            return id;
+        }
+
+        async function sendChatMessage() {
+            const inputEl = document.getElementById('chat-input');
+            const userText = inputEl.value.trim();
+            if (!userText) return;
+
+            inputEl.value = '';
+            appendUserMessage(userText);
+
+            const sc = SCENARIOS[state.currentScenario];
+            state.chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+
+            const typingId = appendTypingIndicator();
+            const sendBtn = document.getElementById('btn-send');
+            sendBtn.disabled = true;
+
+            try {
+                const aiData = await callGeminiEnglishArea(userText, sc.prompt);
+                document.getElementById(typingId)?.remove();
+
+                if (aiData.indonesianWordsDetected && aiData.indonesianWordsDetected.length > 0) {
+                    const fine = aiData.fineAmount || (aiData.indonesianWordsDetected.length * 2000);
+                    addFine(fine, `Kata "${aiData.indonesianWordsDetected.join(', ')}" di English Area!`);
+                } else {
+                    addXP(15, "Full English di English Area!");
+                }
+
+                const userTurns = state.chatHistory.filter(m => m.role === 'user').length;
+                if (userTurns >= 3 && !state.tasks[1].completed) {
+                    toggleTask('t2');
+                }
+
+                state.chatHistory.push({ role: 'model', parts: [{ text: aiData.reply }] });
+                appendAIMessage(aiData, true);
+            } catch (err) {
+                document.getElementById(typingId)?.remove();
+                const fallback = localFallbackChat(userText);
+                appendAIMessage(fallback, true);
+            } finally {
+                sendBtn.disabled = false;
+                inputEl.focus();
+            }
+        }
+
+        async function callGeminiEnglishArea(userText, scenarioPrompt) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `${scenarioPrompt}
+Rules:
+1. Reply naturally in warm, conversational English (2-3 sentences) tailored for an Indonesian student at Kampung Inggris Pare. End with a friendly follow-up question to keep them talking.
+2. Detect if the user used any Indonesian words (e.g., "aku", "saya", "kamu", "apa", "gimana", "dong", "sih", "tidak", "nggak", "mau", "bisa", "yang", "dan", "kalau", etc. — exclude Indonesian city names like Pare, Kediri, Jakarta, Bandung, Indonesia, or Indonesian food names like Nasi Pecel, Rawon). If found, list them in "indonesianWordsDetected", set "fineAmount" to 2000 per word, and playfully remind them about the English Area fine in your English reply.
+3. If the user made grammar mistakes, explain briefly and kindly in Indonesian inside "grammarCorrection" (otherwise leave empty string "").
+4. Also provide a more natural, native-like English phrasing of what the user meant inside "naturalSuggestion" (if their sentence was already natural, leave empty string "").`;
+
+            const payload = {
+                contents: state.chatHistory.slice(-8),
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            reply: { type: "STRING" },
+                            grammarCorrection: { type: "STRING" },
+                            naturalSuggestion: { type: "STRING" },
+                            indonesianWordsDetected: { type: "ARRAY", items: { type: "STRING" } },
+                            fineAmount: { type: "INTEGER" }
+                        },
+                        required: ["reply", "grammarCorrection", "naturalSuggestion", "indonesianWordsDetected", "fineAmount"]
+                    }
+                }
+            };
+
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const res = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const json = await res.json();
+                    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!text) throw new Error("Empty response");
+                    return JSON.parse(text);
+                } catch (e) {
+                    if (attempt === delays.length) throw e;
+                    await new Promise(r => setTimeout(r, delays[attempt]));
+                }
+            }
+        }
+
+        function localFallbackChat(text) {
+            const indoList = ['aku', 'saya', 'kamu', 'apa', 'gimana', 'tidak', 'nggak', 'gak', 'mau', 'bisa', 'yang', 'dan', 'atau', 'kalau', 'sudah', 'belum', 'makan', 'minum'];
+            const words = text.toLowerCase().replace(/[^\w\s]/g, '').split(/\s+/);
+            const detected = words.filter(w => indoList.includes(w));
+
+            if (detected.length > 0) {
+                return {
+                    reply: `Prittt! Remember we are inside the English Area! Please put Rp ${detected.length * 2000} into the camp fine box. Now try saying that again in English!`,
+                    grammarCorrection: "Coba susun ulang kalimatmu memakai kosakata bahasa Inggris sederhana.",
+                    naturalSuggestion: "",
+                    indonesianWordsDetected: detected,
+                    fineAmount: detected.length * 2000
+                };
+            }
+            return {
+                reply: "That sounds great! You are making wonderful progress in English. Tell me more about your experience in Pare today!",
+                grammarCorrection: "",
+                naturalSuggestion: "",
+                indonesianWordsDetected: [],
+                fineAmount: 0
+            };
+        }
+
+        // ============================================================
+        // 10. PRONUNCIATION LAB, JADWAL CAMP, KAMUS & 6 TENSES
+        // ============================================================
+        function renderPhonicsLab() {
+            const grid = document.getElementById('phonics-grid');
+            grid.innerHTML = PHONICS_DATA.map(item => `
+                <div class="bg-cream-50 border border-cream-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="inline-block bg-emerald-800 text-amber-300 font-mono text-xs font-extrabold px-3 py-1 rounded-lg">${escapeHtml(item.symbol)}</span>
+                        <h3 class="font-display font-bold text-base text-gray-900">${escapeHtml(item.title)}</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">${escapeHtml(item.tip)}</p>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-cream-200">
+                        ${item.words.map(w => `
+                            <div class="bg-white border border-gray-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-xs font-extrabold text-gray-900">${escapeHtml(w.word)} <span class="font-normal text-gray-500">(${escapeHtml(w.meaning)})</span></p>
+                                    <p class="text-[11px] font-mono text-amber-700">${escapeHtml(w.read)}</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button onclick="speakEnglish('${w.word.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 flex items-center justify-center text-xs" title="Dengar">
+                                        <i class="fa-solid fa-volume-high"></i>
+                                    </button>
+                                    <button onclick="toggleSpeechRecognition('phonics', '${w.word.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-lg bg-amber-400 hover:bg-amber-500 text-emerald-950 flex items-center justify-center text-xs" title="Tes Ucap Mic">
+                                        <i class="fa-solid fa-microphone"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderSchedule() {
+            const list = document.getElementById('schedule-list');
+            list.innerHTML = state.tasks.map(task => `
+                <div class="border ${task.completed ? 'border-emerald-300 bg-emerald-50/50' : 'border-gray-200 bg-cream-50'} rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <button onclick="toggleTask('${task.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${task.completed ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-gray-300 bg-white'}">
+                            ${task.completed ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                        </button>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[11px] font-extrabold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-md">${task.time}</span>
+                                <h4 class="font-bold text-xs sm:text-sm ${task.completed ? 'line-through text-gray-400' : 'text-gray-900'}">${escapeHtml(task.title)}</h4>
+                            </div>
+                            <p class="text-xs text-gray-600 mt-0.5">${escapeHtml(task.desc)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">+${task.xp} XP</span>
+                        <button onclick="switchTab('${task.tab}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-gray-200 hover:border-emerald-600 text-xs font-bold text-gray-700">
+                            Buka
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleTask(taskId) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task) return;
+            task.completed = !task.completed;
+            if (task.completed) {
+                addXP(task.xp, `Agenda "${task.title}" selesai!`);
+            } else {
+                state.xp = Math.max(0, state.xp - task.xp);
+                updateHeaderStats();
+            }
+            renderSchedule();
+        }
+
+        function resetDailyTasks() {
+            state.tasks.forEach(t => t.completed = false);
+            renderSchedule();
+            showToast("Checklist aktivitas harian camp di-reset!", "warning");
+        }
+
+        function renderDictionary() {
+            const query = (document.getElementById('dict-search-input')?.value || '').toLowerCase().trim();
+            const grid = document.getElementById('dictionary-grid');
+
+            const allVocabs = [];
+            CURRICULUM_30_DAYS.forEach(d => {
+                d.vocab.forEach(v => {
+                    allVocabs.push({ ...v, day: d.day });
+                });
+            });
+
+            const filtered = query
+                ? allVocabs.filter(v =>
+                    v.en.toLowerCase().includes(query) ||
+                    v.id.toLowerCase().includes(query) ||
+                    v.read.toLowerCase().includes(query) ||
+                    `hari ${v.day}`.includes(query)
+                )
+                : allVocabs;
+
+            grid.innerHTML = filtered.map(v => `
+                <div class="bg-cream-50 border border-cream-200 rounded-xl p-3 flex items-start justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">Hari ${v.day}</span>
+                            <p class="font-bold text-xs sm:text-sm text-gray-900">${escapeHtml(v.en)}</p>
+                        </div>
+                        <p class="text-[11px] font-mono text-amber-700">/${escapeHtml(v.read)}/</p>
+                        <p class="text-xs text-gray-700 font-semibold mt-0.5">${escapeHtml(v.id)}</p>
+                    </div>
+                    <button onclick="speakEnglish('${v.en.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-lg bg-amber-400 hover:bg-amber-500 text-emerald-950 flex items-center justify-center shrink-0 text-xs">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderCoreTenses() {
+            const grid = document.getElementById('core-tenses-grid');
+            grid.innerHTML = CORE_TENSES_DATA.map(t => `
+                <div class="bg-cream-50 border border-cream-200 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-display font-extrabold text-sm sm:text-base text-gray-900">${escapeHtml(t.name)}</h3>
+                        <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">${escapeHtml(t.badge)}</span>
+                    </div>
+                    <div class="bg-emerald-950 text-amber-300 font-mono text-xs px-3 py-2 rounded-xl">
+                        ${escapeHtml(t.formula)}
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-xs font-bold text-gray-900">"${escapeHtml(t.ex)}"</p>
+                            <p class="text-[11px] text-gray-500 italic">${escapeHtml(t.id)}</p>
+                        </div>
+                        <button onclick="speakEnglish('${t.ex.replace(/'/g, "\\'")}')" class="text-emerald-700 hover:text-emerald-950 shrink-0">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
